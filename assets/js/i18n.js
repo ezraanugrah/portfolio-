@@ -51,7 +51,7 @@
     "projects.empty": "Projects in this category are coming soon.",
 
     "footer.copyright":
-      "Copyright &copy; 2023 - EzraAlfaAnugrahniSlebeww - All Rights Reserved.",
+      "Copyright &copy; 2023 - EzraAlfaAnugrahni - All Rights Reserved.",
     "footer.theme1": "Theme 1",
     "footer.theme2": "Theme 2",
   };
