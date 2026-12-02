@@ -25,7 +25,7 @@ const PROJECTS = {
     {
       title: "SAGI WORSHIP - Worship Presentation Software",
       image: "assets/img/projects/sagi-worship.webp",
-      web: "",
+      web: "https://sagi-worship.vercel.app/",
       app: "",
     },
   ],
