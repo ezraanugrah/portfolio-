@@ -3,8 +3,10 @@
 // CATEGORIES are the cards on the home page, in order. Each card opens
 // category.html?c=<key>, which lists that category's projects.
 // Titles here are Indonesian; the English ones are in i18n.js ("projects.<key>").
+// buttons: which buttons each project shows, "web" (Website) and/or "app"
+// (Unduh Aplikasi); both when left out.
 const CATEGORIES = [
-  { key: "web", icon: "fa-code", title: "💻 Pengembangan Web &amp; Aplikasi" },
+  { key: "web", icon: "fa-code", title: "💻 Pengembangan Web &amp; Aplikasi", buttons: ["app"] },
   { key: "game", icon: "fa-gamepad", title: "🎮 Game &amp; Media Interaktif" },
   { key: "uiux", icon: "fa-object-group", title: "🎨 Desain UI/UX" },
   { key: "multimedia", icon: "fa-photo-film", title: "🎬 Multimedia Kreatif" },
@@ -214,7 +216,8 @@ const PROJECTS = {
     return node;
   }
 
-  function projectItem(project, index, total) {
+  function projectItem(project, index, total, category) {
+    const buttons = category.buttons || ["web", "app"];
     // Without an image, the box shows the project name and description.
     const description = descriptionText(project);
     const preview = project.image
@@ -233,10 +236,14 @@ const PROJECTS = {
     }, [
       el("div", { class: "project-item__preview" }, [preview]),
       el("div", { class: "project-item__links" }, [
-        project.webLocked
-          ? lockedButton("projects.btnWeb", "Website")
-          : linkButton(project.web, "fa-globe", "projects.btnWeb", "Website"),
-        downloadButton(project.app, project.appLocked),
+        ...(buttons.includes("web")
+          ? [
+              project.webLocked
+                ? lockedButton("projects.btnWeb", "Website")
+                : linkButton(project.web, "fa-globe", "projects.btnWeb", "Website"),
+            ]
+          : []),
+        ...(buttons.includes("app") ? [downloadButton(project.app, project.appLocked)] : []),
       ]),
     ]);
   }
@@ -244,7 +251,7 @@ const PROJECTS = {
   // Slider: one project per slide. Swipe or scroll sideways on touchpads and
   // phones; arrow buttons, dots and the keyboard arrows work everywhere.
   function projectCarousel(items, category) {
-    const slides = items.map((project, i) => projectItem(project, i, items.length));
+    const slides = items.map((project, i) => projectItem(project, i, items.length, category));
     const track = el(
       "div",
       { class: "project-carousel__track", tabindex: "0", "aria-label": category.title.replace(/&amp;/g, "&") },
