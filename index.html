@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="./assets/img/favicon.png">
-    <title>EzraAlfa - Portfolio</title>
+    <title>EzraAlfa - Portofolio</title>
 
     <!-- Font Awesome icons -->
     <script src="https://kit.fontawesome.com/a9cdbedf57.js" crossorigin="anonymous"></script>
@@ -22,6 +22,9 @@
     <!-- Theme 3 -->
     <!-- <link rel="stylesheet" href="./assets/css/style-three.css"> -->
 
+    <!-- Language toggle (shared by all themes) -->
+    <link rel="stylesheet" href="./assets/css/lang-toggle.css">
+
 </head>
 
 <body>
@@ -30,16 +33,21 @@
         <div>
             <ul>
                 <li>
-                    <a href="#home">Home</a>
+                    <a href="#home" data-i18n="nav.home">Beranda</a>
                 </li>
                 <li>
-                    <a href="#about">About</a>
+                    <a href="#about" data-i18n="nav.about">Tentang</a>
                 </li>
                 <li>
-                    <a href="#projects">Projects</a>
+                    <a href="#projects" data-i18n="nav.projects">Proyek</a>
                 </li>
             </ul>
         </div>
+
+        <button type="button" class="lang-toggle" id="langToggle">
+            <i class="fa-solid fa-language" aria-hidden="true"></i>
+            <span class="lang-toggle__label">EN</span>
+        </button>
 
     </header>
 
@@ -49,15 +57,15 @@
         <section class="hero-section" id="home">
             <div>
                 <div>
-                    <h4 title="Hello, How are you?">Hi, There!</h4>
-                    <h2 class="hero-section__title">I'm <span>Ezra Alfa Anugrahni</span></h2>
-                    <p class="hero-section__desc">
+                    <h4 title="Halo, apa kabar?" data-i18n="hero.greeting" data-i18n-title="hero.greetingTitle">Halo!</h4>
+                    <h2 class="hero-section__title" data-i18n="hero.title">Saya <span>Ezra Alfa Anugrahni</span></h2>
+                    <p class="hero-section__desc" data-i18n="hero.p1">
                         Saya adalah mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta yang memiliki ketertarikan pada bidang multimedia kreatif, desain visual, dan teknologi digital.
                     </p>
-                    <p class="hero-section__desc">
+                    <p class="hero-section__desc" data-i18n="hero.p2">
                         Saya memiliki pengalaman dalam desain grafis, video editing, content creation, serta pengembangan media interaktif. Saya juga aktif mengeksplorasi UI/UX design, pengembangan aplikasi, dan pemanfaatan AI sebagai pendukung proses kreatif dan pengembangan produk digital.
                     </p>
-                    <p class="hero-section__desc">
+                    <p class="hero-section__desc" data-i18n="hero.p3">
                         Saya senang menggabungkan kreativitas dan teknologi untuk mewujudkan ide menjadi karya yang menarik, fungsional, dan bermakna. Sebagai pribadi yang adaptif dan memiliki rasa ingin tahu tinggi, saya terbuka terhadap masukan, kolaborasi, serta kesempatan untuk terus belajar dan berkembang.
                     </p>
                 </div>
@@ -81,10 +89,9 @@
                 </ul>
 
                 <div class="hero-buttons">
-                    <button class="btn btn-primary" title="Got a cool project? Let’s work together!">Hire
-                        me</button>
+                    <button class="btn btn-primary" title="Punya proyek keren? Yuk, kerja sama!" data-i18n="hero.hire" data-i18n-title="hero.hireTitle">Rekrut Saya</button>
                     <button class="btn btn-dark-outlined">
-                        <a href="./assets/my resume/cv ezra.pdf" download>Download CV</a>
+                        <a href="./assets/my resume/cv ezra.pdf" download data-i18n="hero.cv">Unduh CV</a>
                     </button>
                 </div>
             </div>
@@ -101,15 +108,15 @@
             </div>
 
             <div class="about-content">
-                <h4>About Me</h4>
-                <h2>I am a <span>Creative Developer</span></h2>
-                <p>
+                <h4 data-i18n="about.label">Tentang Saya</h4>
+                <h2 data-i18n="about.title">Saya seorang <span>Creative Developer</span></h2>
+                <p data-i18n="about.p1">
                     Halo! Saya Ezra Alfa Anugrahni, mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta yang memiliki ketertarikan pada dunia multimedia kreatif, desain visual, dan pengembangan teknologi digital.
                 </p>
-                <p>
+                <p data-i18n="about.p2">
                     Saya senang menggabungkan kreativitas dan teknologi melalui desain grafis, video editing, UI/UX design, serta pengembangan media dan aplikasi interaktif. Saya juga aktif mengeksplorasi pengembangan website, aplikasi, dan pemanfaatan Artificial Intelligence (AI).
                 </p>
-                <p>
+                <p data-i18n="about.p3">
                     Dengan rasa ingin tahu dan semangat belajar yang tinggi, saya berusaha mengubah berbagai ide menjadi karya digital yang menarik, fungsional, dan bermakna. Melalui portofolio ini, saya ingin membagikan perjalanan, pengalaman, serta karya yang telah saya kembangkan.
                 </p>
             </div>
@@ -118,7 +125,7 @@
 
         <!-- Projects Section -->
         <section class="projects-section" id="projects">
-            <h2>My <span>Projects</span></h2>
+            <h2 data-i18n="projects.title">Proyek <span>Saya</span></h2>
             <div class="projects-cards">
 
             <!-- Web & Application Development -->
@@ -127,7 +134,7 @@
                     <i class="fa-solid fa-code"></i>
                 </div>
                 <div class="projects-card-box__desc">
-                    <h4>💻 Web &amp; Application Development</h4>
+                    <h4 data-i18n="projects.web">💻 Pengembangan Web &amp; Aplikasi</h4>
                     <!-- Isi proyek menyusul -->
                 </div>
             </div>
@@ -138,7 +145,7 @@
                     <i class="fa-solid fa-gamepad"></i>
                 </div>
                 <div class="projects-card-box__desc">
-                    <h4>🎮 Game &amp; Interactive Media</h4>
+                    <h4 data-i18n="projects.game">🎮 Game &amp; Media Interaktif</h4>
                     <!-- Isi proyek menyusul -->
                 </div>
             </div>
@@ -149,7 +156,7 @@
                     <i class="fa-solid fa-object-group"></i>
                 </div>
                 <div class="projects-card-box__desc">
-                    <h4>🎨 UI/UX Design</h4>
+                    <h4 data-i18n="projects.uiux">🎨 Desain UI/UX</h4>
                     <!-- Isi proyek menyusul -->
                 </div>
             </div>
@@ -160,7 +167,7 @@
                     <i class="fa-solid fa-photo-film"></i>
                 </div>
                 <div class="projects-card-box__desc">
-                    <h4>🎬 Creative Multimedia</h4>
+                    <h4 data-i18n="projects.multimedia">🎬 Multimedia Kreatif</h4>
                     <!-- Isi proyek menyusul -->
                 </div>
             </div>
@@ -171,7 +178,7 @@
                     <i class="fa-solid fa-lightbulb"></i>
                 </div>
                 <div class="projects-card-box__desc">
-                    <h4>💼 Business &amp; Innovation</h4>
+                    <h4 data-i18n="projects.business">💼 Bisnis &amp; Inovasi</h4>
                     <!-- Isi proyek menyusul -->
                 </div>
             </div>
@@ -182,17 +189,18 @@
     </main>
 
     <footer>
-        <p>Copyright &copy; 2023 - EzraAlfaAnugrahniSlebeww - All Rights Reserved.</p>
+        <p data-i18n="footer.copyright">Hak Cipta &copy; 2023 - EzraAlfaAnugrahniSlebeww - Seluruh Hak Dilindungi.</p>
         <div class="footer-buttons">
-            <button data-theme="./assets/css/style.css" class="footer__theme1 active-theme">Theme 1</button>
-            <button data-theme="./assets/css/style-two.css" class="footer__theme2">Theme 2</button>
-            <button data-theme="./assets/css/style-three.css" class="footer__theme3">Theme 3</button>
+            <button data-theme="./assets/css/style.css" class="footer__theme1 active-theme" data-i18n="footer.theme1">Tema 1</button>
+            <button data-theme="./assets/css/style-two.css" class="footer__theme2" data-i18n="footer.theme2">Tema 2</button>
+            <button data-theme="./assets/css/style-three.css" class="footer__theme3" data-i18n="footer.theme3">Tema 3</button>
         </div>
 
     </footer>
 
     <!-- JS -->
     <script src="./assets/js/script.js"></script>
+    <script src="./assets/js/i18n.js"></script>
 
 </body>
 

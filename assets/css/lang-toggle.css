@@ -1,0 +1,56 @@
+/* Language toggle button in the header. Loaded separately from the theme
+   files so it looks the same in Theme 1, 2 and 3. */
+.lang-toggle {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #3b3f46;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lang-toggle i {
+  font-size: 18px;
+  color: #1b1f24;
+}
+
+.lang-toggle:hover {
+  transform: translateY(calc(-50% - 1px));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.lang-toggle:focus-visible {
+  outline: 2px solid #12bdff;
+  outline-offset: 2px;
+}
+
+/* On phones the header has no room next to the menu, so the button floats
+   in the bottom-right corner instead. */
+@media only screen and (max-width: 768px) {
+  .lang-toggle {
+    position: fixed;
+    top: auto;
+    bottom: 20px;
+    right: 16px;
+    transform: none;
+    font-size: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  .lang-toggle:hover {
+    transform: translateY(-1px);
+  }
+}
