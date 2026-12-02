@@ -7,7 +7,7 @@
 // (Unduh Aplikasi); both when left out.
 const CATEGORIES = [
   { key: "web", icon: "fa-code", title: "💻 Pengembangan Web &amp; Aplikasi", buttons: ["app"] },
-  { key: "game", icon: "fa-gamepad", title: "🎮 Game &amp; Media Interaktif" },
+  { key: "game", icon: "fa-gamepad", title: "🎮 Game &amp; Media Interaktif", buttons: ["app"] },
   { key: "uiux", icon: "fa-object-group", title: "🎨 Desain UI/UX" },
   { key: "multimedia", icon: "fa-photo-film", title: "🎬 Multimedia Kreatif" },
   { key: "business", icon: "fa-lightbulb", title: "💼 Bisnis &amp; Inovasi" },
@@ -23,7 +23,7 @@ const CATEGORIES = [
 //   app   : the app file visitors can download: a file kept in this site,
 //           e.g. "assets/apps/my-app.apk", or a direct download link
 //           (such as a GitHub release file); "" if there is none.
-//           For a Mac and a Windows version, give both:
+//           For several versions, list them (any of mac, windows, android):
 //           { mac: "assets/apps/App.dmg", windows: "assets/apps/App.exe" }
 //           and the button opens a small menu to pick one.
 //   webLocked / appLocked : true keeps that button locked ("coming soon")
@@ -70,7 +70,12 @@ const PROJECTS = {
       },
     },
   ],
-  game: [],
+  game: [
+    // Images and app files to follow.
+    { title: "7KAIH'ABA", image: "", app: "" },
+    { title: "Game ARMamalia", image: "", app: "" },
+    { title: "JGAR", image: "", app: "" },
+  ],
   uiux: [],
   multimedia: [],
   business: [],
@@ -158,6 +163,7 @@ const PROJECTS = {
   const PLATFORMS = [
     { key: "mac", icon: "fa-apple", label: "macOS (.dmg)" },
     { key: "windows", icon: "fa-windows", label: "Windows (.exe)" },
+    { key: "android", icon: "fa-android", label: "Android (.apk)" },
   ];
 
   function downloadButton(app, locked) {
