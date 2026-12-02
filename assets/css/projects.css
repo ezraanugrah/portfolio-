@@ -34,6 +34,37 @@ a.projects-card-box:hover .projects-card-box__more i {
   transform: translateX(4px);
 }
 
+/* Categories that aren't ready yet: greyed out, with a lock, not clickable */
+.projects-card-box.is-locked {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.projects-card-box.is-locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.projects-card-box.is-locked:hover .projects-card-box__icons > i {
+  color: inherit;
+  background-color: transparent;
+}
+
+.projects-card-box__lock {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 15px;
+  color: #c4c4c4;
+}
+
+.projects-card-box.is-locked .projects-card-box__more {
+  color: #c4c4c4;
+}
+
 /* ---- Category page ---- */
 section.category-page {
   min-height: calc(100vh - 110px);

@@ -5,12 +5,14 @@
 // Titles here are Indonesian; the English ones are in i18n.js ("projects.<key>").
 // buttons: which buttons each project shows, "web" (Website) and/or "app"
 // (Unduh Aplikasi); both when left out.
+// locked: true shows the card greyed out with a lock ("coming soon") and
+// keeps its page closed; remove it when the category is ready.
 const CATEGORIES = [
   { key: "web", icon: "fa-code", title: "💻 Pengembangan Web &amp; Aplikasi", buttons: ["app"] },
   { key: "game", icon: "fa-gamepad", title: "🎮 Game &amp; Media Interaktif", buttons: ["app"] },
-  { key: "uiux", icon: "fa-object-group", title: "🎨 Desain UI/UX" },
-  { key: "multimedia", icon: "fa-photo-film", title: "🎬 Multimedia Kreatif" },
-  { key: "business", icon: "fa-lightbulb", title: "💼 Bisnis &amp; Inovasi" },
+  { key: "uiux", icon: "fa-object-group", title: "🎨 Desain UI/UX", locked: true },
+  { key: "multimedia", icon: "fa-photo-film", title: "🎬 Multimedia Kreatif", locked: true },
+  { key: "business", icon: "fa-lightbulb", title: "💼 Bisnis &amp; Inovasi", locked: true },
 ];
 
 // To add a project, copy one { ... } block into the right category:
@@ -130,13 +132,34 @@ const PROJECTS = {
   // ---- Home page: category cards ----
 
   function categoryCard(category) {
+    const icon = el("div", { class: "projects-card-box__icons" }, [
+      el("i", { class: `fa-solid ${category.icon}`, "aria-hidden": "true" }),
+    ]);
+    const title = el("div", { class: "projects-card-box__desc" }, [
+      el("h4", { "data-i18n": `projects.${category.key}`, html: category.title }),
+    ]);
+
+    if (category.locked) {
+      // Not ready yet: shown, but not a link.
+      return el("div", {
+        class: "projects-card-box is-locked",
+        "aria-disabled": "true",
+        title: "Segera hadir",
+        "data-i18n-title": "projects.locked",
+      }, [
+        el("i", { class: "fa-solid fa-lock projects-card-box__lock", "aria-hidden": "true" }),
+        icon,
+        title,
+        el("div", { class: "projects-card-box__more" }, [
+          el("i", { class: "fa-solid fa-lock", "aria-hidden": "true" }),
+          el("span", { "data-i18n": "projects.locked", html: "Segera hadir" }),
+        ]),
+      ]);
+    }
+
     return el("a", { class: "projects-card-box", href: `category.html?c=${category.key}` }, [
-      el("div", { class: "projects-card-box__icons" }, [
-        el("i", { class: `fa-solid ${category.icon}`, "aria-hidden": "true" }),
-      ]),
-      el("div", { class: "projects-card-box__desc" }, [
-        el("h4", { "data-i18n": `projects.${category.key}`, html: category.title }),
-      ]),
+      icon,
+      title,
       el("div", { class: "projects-card-box__more" }, [
         el("span", { "data-i18n": "projects.open", html: "Lihat Proyek" }),
         el("i", { class: "fa-solid fa-arrow-right", "aria-hidden": "true" }),
@@ -378,7 +401,7 @@ const PROJECTS = {
   if (page) {
     const key = new URLSearchParams(location.search).get("c");
     const category = CATEGORIES.find((c) => c.key === key);
-    if (!category) {
+    if (!category || category.locked) {
       location.replace("index.html#projects");
       return;
     }
