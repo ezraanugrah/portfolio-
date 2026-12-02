@@ -53,4 +53,9 @@
   .lang-toggle:hover {
     transform: translateY(-1px);
   }
+
+  /* Room at the bottom so the floating button never covers the theme buttons. */
+  footer {
+    padding-bottom: 80px;
+  }
 }

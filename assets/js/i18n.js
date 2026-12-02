@@ -42,6 +42,11 @@
     "projects.uiux": "🎨 UI/UX Design",
     "projects.multimedia": "🎬 Creative Multimedia",
     "projects.business": "💼 Business &amp; Innovation",
+    "projects.btnWeb": "View Website",
+    "projects.btnApp": "View App",
+    "projects.unavailable": "Not available yet",
+    "projects.preview": "Project preview",
+    "projects.empty": "Projects in this category are coming soon.",
 
     "footer.copyright":
       "Copyright &copy; 2023 - EzraAlfaAnugrahniSlebeww - All Rights Reserved.",

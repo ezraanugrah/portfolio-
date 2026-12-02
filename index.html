@@ -22,7 +22,8 @@
     <!-- Theme 3 -->
     <!-- <link rel="stylesheet" href="./assets/css/style-three.css"> -->
 
-    <!-- Language toggle (shared by all themes) -->
+    <!-- Project list and language toggle (shared by all themes) -->
+    <link rel="stylesheet" href="./assets/css/projects.css">
     <link rel="stylesheet" href="./assets/css/lang-toggle.css">
 
 </head>
@@ -129,7 +130,7 @@
             <div class="projects-cards">
 
             <!-- Web & Application Development -->
-            <div class="projects-card-box">
+            <div class="projects-card-box" data-category="web">
                 <div class="projects-card-box__icons">
                     <i class="fa-solid fa-code"></i>
                 </div>
@@ -140,7 +141,7 @@
             </div>
 
             <!-- Game & Interactive Media -->
-            <div class="projects-card-box">
+            <div class="projects-card-box" data-category="game">
                 <div class="projects-card-box__icons">
                     <i class="fa-solid fa-gamepad"></i>
                 </div>
@@ -151,7 +152,7 @@
             </div>
 
             <!-- UI/UX Design -->
-            <div class="projects-card-box">
+            <div class="projects-card-box" data-category="uiux">
                 <div class="projects-card-box__icons">
                     <i class="fa-solid fa-object-group"></i>
                 </div>
@@ -162,7 +163,7 @@
             </div>
 
             <!-- Creative Multimedia -->
-            <div class="projects-card-box">
+            <div class="projects-card-box" data-category="multimedia">
                 <div class="projects-card-box__icons">
                     <i class="fa-solid fa-photo-film"></i>
                 </div>
@@ -173,7 +174,7 @@
             </div>
 
             <!-- Business & Innovation -->
-            <div class="projects-card-box">
+            <div class="projects-card-box" data-category="business">
                 <div class="projects-card-box__icons">
                     <i class="fa-solid fa-lightbulb"></i>
                 </div>
@@ -184,6 +185,9 @@
             </div>
 
             </div>
+
+            <!-- Filled in by assets/js/projects.js from the PROJECTS list -->
+            <div class="project-panels" id="projectPanels"></div>
         </section>
 
     </main>
@@ -200,6 +204,7 @@
 
     <!-- JS -->
     <script src="./assets/js/script.js"></script>
+    <script src="./assets/js/projects.js"></script>
     <script src="./assets/js/i18n.js"></script>
 
 </body>
