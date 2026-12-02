@@ -59,6 +59,9 @@
     "footer.theme2": "Theme 2",
   };
 
+  // Extra English text registered by other scripts (project descriptions).
+  Object.assign(en, window.PORTFOLIO_I18N || {});
+
   const textNodes = document.querySelectorAll("[data-i18n]");
   const titleNodes = document.querySelectorAll("[data-i18n-title]");
   const ariaNodes = document.querySelectorAll("[data-i18n-aria]");

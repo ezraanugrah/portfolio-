@@ -13,6 +13,8 @@ const CATEGORIES = [
 
 // To add a project, copy one { ... } block into the right category:
 //   title : project name (used as the image's alt text)
+//   description : optional { id: "...", en: "..." }, shown in the box while
+//           there is no image
 //   image : preview image path, e.g. "assets/img/projects/my-app.png"
 //           (leave "" to show the empty preview box)
 //   web   : website link, or "" if there is none
@@ -42,6 +44,16 @@ const PROJECTS = {
       },
       // Downloads are switched off for now; set to false to open them.
       appLocked: true,
+    },
+    {
+      title: "Laptop Health Check",
+      description: {
+        id: "Aplikasi diagnostik kesehatan laptop.",
+        en: "A laptop health diagnostic app.",
+      },
+      image: "",
+      web: "",
+      app: "",
     },
   ],
   game: [],
@@ -178,13 +190,27 @@ const PROJECTS = {
     return wrapper;
   }
 
+  // English text for project descriptions; i18n.js adds these to its dictionary.
+  window.PORTFOLIO_I18N = window.PORTFOLIO_I18N || {};
+
+  function descriptionText(project) {
+    if (!project.description) return null;
+    const key = `project.${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.desc`;
+    window.PORTFOLIO_I18N[key] = project.description.en;
+    const node = el("span", { class: "project-item__desc", "data-i18n": key });
+    node.textContent = project.description.id;
+    return node;
+  }
+
   function projectItem(project, index, total) {
-    // Without an image, the box shows the project name.
+    // Without an image, the box shows the project name and description.
+    const description = descriptionText(project);
     const preview = project.image
       ? el("img", { src: project.image, alt: project.title, loading: "lazy" })
       : el("div", { class: "project-item__placeholder" }, [
           el("i", { class: "fa-regular fa-image", "aria-hidden": "true" }),
-          el("span", {}, [document.createTextNode(project.title)]),
+          el("span", { class: "project-item__name" }, [document.createTextNode(project.title)]),
+          ...(description ? [description] : []),
         ]);
 
     return el("article", {

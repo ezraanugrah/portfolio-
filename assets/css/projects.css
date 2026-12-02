@@ -208,6 +208,8 @@ section.category-page {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  padding: 0 20px;
   color: #5c5c5c;
   font-size: 16px;
   font-weight: 600;
@@ -215,6 +217,19 @@ section.category-page {
 
 .project-item__placeholder i {
   font-size: 36px;
+}
+
+.project-item__name {
+  color: #d6d6d6;
+  font-size: 22px;
+}
+
+.project-item__desc {
+  max-width: min(80%, 480px);
+  color: #9a9a9a;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: center;
 }
 
 .project-item__links {
