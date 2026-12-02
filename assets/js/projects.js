@@ -76,8 +76,11 @@ const PROJECTS = {
         en: "A website for saving videos and photos from public Instagram, TikTok and Pinterest posts.",
       },
       image: "assets/img/projects/social-saver.webp",
-      web: "",
-      app: "",
+      web: "https://save-vid-six.vercel.app/",
+      // Android app that shows the site; built from tools/social-saver-android.
+      app: {
+        android: "assets/apps/SocialSaver-1.0-android.apk",
+      },
     },
   ],
   game: [
