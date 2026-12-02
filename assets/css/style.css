@@ -204,6 +204,10 @@ section.about-section {
   font-size: 15px;
 }
 
+.about-content p + p {
+  margin-top: 12px;
+}
+
 .about-content button {
   margin-top: 30px;
   font-size: 15px;
