@@ -16,7 +16,9 @@ const CATEGORIES = [
 //   image : preview image path, e.g. "assets/img/projects/my-app.png"
 //           (leave "" to show the empty preview box)
 //   web   : website link, or "" if there is none
-//   app   : app link (Play Store, App Store, APK download...), or "" if none
+//   app   : the app file visitors can download: a file kept in this site,
+//           e.g. "assets/apps/my-app.apk", or a direct download link
+//           (such as a GitHub release file); "" if there is none
 //
 // A link left as "" shows its button greyed out as "not available yet".
 // A category with more than one project shows them in a slider.
@@ -26,8 +28,8 @@ const PROJECTS = {
       title: "SAGI WORSHIP - Worship Presentation Software",
       image: "assets/img/projects/sagi-worship.webp",
       web: "https://sagi-worship.vercel.app/",
-      // The app is the installable web app (PWA) served from the same address.
-      app: "https://sagi-worship.vercel.app/",
+      // SAGI WORSHIP is a web app (PWA) and has no installer file yet.
+      app: "",
     },
   ],
   game: [],
@@ -73,17 +75,17 @@ const PROJECTS = {
 
   // ---- Category page: projects of one category ----
 
-  function linkButton(url, icon, i18nKey, label) {
+  function linkButton(url, icon, i18nKey, label, download = false) {
     const content = [
       el("i", { class: `fa-solid ${icon}`, "aria-hidden": "true" }),
       el("span", { "data-i18n": i18nKey, html: label }),
     ];
     if (url) {
-      return el(
-        "a",
-        { class: "project-item__link", href: url, target: "_blank", rel: "noopener" },
-        content
-      );
+      // Website links open in a new tab; app files are downloaded.
+      const attrs = download
+        ? { class: "project-item__link", href: url, download: "" }
+        : { class: "project-item__link", href: url, target: "_blank", rel: "noopener" };
+      return el("a", attrs, content);
     }
     return el(
       "span",
@@ -114,8 +116,8 @@ const PROJECTS = {
     }, [
       el("div", { class: "project-item__preview" }, [preview]),
       el("div", { class: "project-item__links" }, [
-        linkButton(project.web, "fa-globe", "projects.btnWeb", "Lihat Website"),
-        linkButton(project.app, "fa-mobile-screen", "projects.btnApp", "Lihat Aplikasi"),
+        linkButton(project.web, "fa-globe", "projects.btnWeb", "Website"),
+        linkButton(project.app, "fa-download", "projects.btnApp", "Unduh Aplikasi", true),
       ]),
     ]);
   }
