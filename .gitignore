@@ -4,3 +4,8 @@
 # Build output of the SAGI WORSHIP desktop apps (the finished files go to assets/apps/)
 tools/sagi-worship-mac/build/
 tools/sagi-worship-windows/*.syso
+
+# 7KAIH'ABA desktop packaging: temporary inputs and the large finished files
+tools/7kaih-desktop/windows/game.zip
+tools/7kaih-desktop/windows/*.syso
+dist/

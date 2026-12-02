@@ -1,20 +1,22 @@
-"""Builds rsrc_windows_amd64.syso: the SAGI WORSHIP icon as a Windows resource.
+"""Builds a Go .syso file holding an app icon as a Windows resource.
 
 Go links any *.syso file in the package into the .exe, which gives the
 program its icon in Explorer and the taskbar. The icon images are PNGs
-resized from ../icon-512.png with macOS `sips`.
+resized from a square source image with macOS `sips`.
 
-Usage: python3 make-syso.py
+Usage: python3 make-syso.py [source.png] [output.syso]
+Defaults: ../icon-512.png (SAGI WORSHIP) -> rsrc_windows_amd64.syso here.
 """
 
 import os
 import struct
 import subprocess
+import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(HERE, "..", "icon-512.png")
-OUTPUT = os.path.join(HERE, "rsrc_windows_amd64.syso")
+SOURCE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "icon-512.png")
+OUTPUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "rsrc_windows_amd64.syso")
 SIZES = [16, 24, 32, 48, 64, 128, 256]
 
 RT_ICON, RT_GROUP_ICON = 3, 14
