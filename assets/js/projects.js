@@ -22,8 +22,8 @@ const CATEGORIES = [
 //           For a Mac and a Windows version, give both:
 //           { mac: "assets/apps/App.dmg", windows: "assets/apps/App.exe" }
 //           and the button opens a small menu to pick one.
-//   appLocked : true keeps the download button locked ("coming soon")
-//           even when app files are set
+//   webLocked / appLocked : true keeps that button locked ("coming soon")
+//           even when its link or files are set
 //
 // A link left as "" shows its button greyed out as "not available yet".
 // A category with more than one project shows them in a slider.
@@ -33,6 +33,8 @@ const PROJECTS = {
       title: "SAGI WORSHIP - Worship Presentation Software",
       image: "assets/img/projects/sagi-worship.webp",
       web: "https://sagi-worship.vercel.app/",
+      // Website button is switched off for now; set to false to open it.
+      webLocked: true,
       // Desktop versions built from tools/sagi-worship-mac and tools/sagi-worship-windows.
       app: {
         mac: "assets/apps/SAGI-WORSHIP.dmg",
@@ -85,6 +87,23 @@ const PROJECTS = {
 
   // ---- Category page: projects of one category ----
 
+  // A greyed-out button with a lock: the link exists but isn't open yet.
+  function lockedButton(i18nKey, label) {
+    return el(
+      "span",
+      {
+        class: "project-item__link is-disabled",
+        "aria-disabled": "true",
+        title: "Segera hadir",
+        "data-i18n-title": "projects.locked",
+      },
+      [
+        el("i", { class: "fa-solid fa-lock", "aria-hidden": "true" }),
+        el("span", { "data-i18n": i18nKey, html: label }),
+      ]
+    );
+  }
+
   function linkButton(url, icon, i18nKey, label, download = false) {
     const content = [
       el("i", { class: `fa-solid ${icon}`, "aria-hidden": "true" }),
@@ -117,21 +136,7 @@ const PROJECTS = {
 
   function downloadButton(app, locked) {
     const label = ["projects.btnApp", "Unduh Aplikasi"];
-    if (locked) {
-      return el(
-        "span",
-        {
-          class: "project-item__link is-disabled",
-          "aria-disabled": "true",
-          title: "Segera hadir",
-          "data-i18n-title": "projects.locked",
-        },
-        [
-          el("i", { class: "fa-solid fa-lock", "aria-hidden": "true" }),
-          el("span", { "data-i18n": label[0], html: label[1] }),
-        ]
-      );
-    }
+    if (locked) return lockedButton(...label);
     if (!app || typeof app === "string") {
       return linkButton(app, "fa-download", ...label, true);
     }
@@ -190,7 +195,9 @@ const PROJECTS = {
     }, [
       el("div", { class: "project-item__preview" }, [preview]),
       el("div", { class: "project-item__links" }, [
-        linkButton(project.web, "fa-globe", "projects.btnWeb", "Website"),
+        project.webLocked
+          ? lockedButton("projects.btnWeb", "Website")
+          : linkButton(project.web, "fa-globe", "projects.btnWeb", "Website"),
         downloadButton(project.app, project.appLocked),
       ]),
     ]);
