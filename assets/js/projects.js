@@ -52,7 +52,7 @@ const PROJECTS = {
         en: "A laptop health diagnostic app.",
       },
       image: "assets/img/projects/laptop-health-check.webp",
-      web: "",
+      web: "https://laptop-health-check.vercel.app/",
       // Mac version (Intel and Apple Silicon); add windows: "...exe" when it's ready.
       app: {
         mac: "assets/apps/LaptopHealthCheck-0.1.0-universal.dmg",
