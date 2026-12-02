@@ -24,9 +24,6 @@
       "I have experience in graphic design, video editing, content creation, and interactive media development. I am also actively exploring UI/UX design, app development, and the use of AI to support creative processes and digital product development.",
     "hero.p3":
       "I enjoy combining creativity and technology to turn ideas into work that is engaging, functional, and meaningful. As an adaptable and curious person, I am open to feedback, collaboration, and opportunities to keep learning and growing.",
-    "hero.hire": "Hire me",
-    "hero.hireTitle": "Got a cool project? Let’s work together!",
-    "hero.cv": "Download CV",
 
     "about.label": "About Me",
     "about.title": "I am a <span>Creative Developer</span>",
