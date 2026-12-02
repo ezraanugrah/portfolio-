@@ -1,6 +1,6 @@
-/* "Prestasi" (achievements) section on the home page. Loaded separately from
-   the theme files and built on their color variables, so it follows Theme 1
-   and Theme 2. */
+/* "Prestasi" (achievements) section at the bottom of the home page. Loaded
+   separately from the theme files and built on their color variables, so it
+   follows Theme 1 and Theme 2. */
 
 section.achievements-section {
   background-color: var(--dark-secondary, #22282f);
@@ -18,22 +18,47 @@ section.achievements-section {
   color: var(--primary);
 }
 
-/* Arrow buttons above the row */
-.achv-toolbar {
+/* A row: title with arrows, then the tiles side by side */
+.achv-row {
+  margin-top: 36px;
+}
+
+.achv-row__header {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.achv-row__title {
+  display: flex;
+  align-items: center;
   gap: 10px;
-  margin: 18px 0 14px;
+  font-size: 18px;
+}
+
+.achv-row__title i {
+  color: var(--primary);
+}
+
+.achv-row__nav {
+  display: flex;
+  gap: 10px;
+}
+
+.achv-row__header.is-static .achv-row__nav {
+  visibility: hidden;
 }
 
 .achv-nav {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid var(--primary);
   background-color: transparent;
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   transition: all 0.3s ease 0s;
 }
@@ -50,11 +75,10 @@ section.achievements-section {
   color: #fff;
 }
 
-/* One row of tall cards that scrolls sideways */
 .achv-track {
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 22px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
@@ -72,50 +96,64 @@ section.achievements-section {
   border-radius: 999px;
 }
 
-.achv-card {
-  flex: 0 0 300px;
+/* A tile: image with a short caption under it */
+.achv-tile {
+  flex: 0 0 auto;
+  margin: 0;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  background-color: var(--dark-primary);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
+}
+
+.achv-tile__image {
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
   overflow: hidden;
+  cursor: zoom-in;
+  background-color: #000;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   transition: transform 0.3s ease 0s, box-shadow 0.3s ease 0s;
 }
 
-.achv-card:hover {
+.achv-tile__image:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
 }
 
-/* Photo (top) */
-.achv-card__photo {
+.achv-tile__image img {
   display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  padding: 0;
-  border: none;
-  background-color: #000;
-  cursor: zoom-in;
-  overflow: hidden;
 }
 
-.achv-card__photo img {
+/* Photo row: every photo the same size */
+.achv-tile--photo .achv-tile__image {
+  width: 300px;
+  aspect-ratio: 4 / 3;
+}
+
+.achv-tile--photo .achv-tile__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease 0s;
 }
 
-.achv-card__photo:hover img {
-  transform: scale(1.04);
+/* Certificate row: every certificate the same height, width from its shape */
+.achv-tile--certificate .achv-tile__image {
+  background-color: #fff;
+  border-radius: 8px;
 }
 
-/* Title and details (middle) */
-.achv-card__body {
-  padding: 16px 18px 18px;
+.achv-tile--certificate .achv-tile__image img {
+  height: 320px;
+  width: auto;
+}
+
+/* The caption takes the image's width instead of widening the tile. */
+.achv-caption {
+  width: 0;
+  min-width: 100%;
+  padding: 12px 2px 0;
 }
 
 .achv-badge {
@@ -142,81 +180,43 @@ section.achievements-section {
   color: #c4c4c4;
 }
 
-.achv-card__title {
-  margin: 10px 0 6px;
-  font-size: 17px;
+.achv-caption__title {
+  margin: 8px 0 4px;
+  font-size: 15px;
   line-height: 1.35;
 }
 
-.achv-card__event,
-.achv-card__date {
-  font-size: 13px;
+.achv-caption__event,
+.achv-caption__date {
+  font-size: 12.5px;
   line-height: 1.5;
   color: #c4c4c4;
 }
 
-.achv-card__date {
-  margin-top: 4px;
+.achv-caption__date {
   color: #9a9a9a;
 }
 
-.achv-card__link {
+.achv-caption__link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 8px;
   color: var(--primary);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
 }
 
-.achv-card__link i {
+.achv-caption__link i {
   transition: transform 0.3s ease 0s;
 }
 
-.achv-card__link:hover i {
+.achv-caption__link:hover i {
   transform: translateX(4px);
 }
 
-/* Certificate (bottom) */
-.achv-card__cert {
-  padding: 14px 18px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background-color: rgba(255, 255, 255, 0.03);
-}
-
-.achv-card__cert-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-
-.achv-card__cert-image {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: none;
-  border-radius: 8px;
-  background-color: #fff;
-  overflow: hidden;
-  cursor: zoom-in;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-}
-
-.achv-card__cert-image img {
-  width: 100%;
-  display: block;
-}
-
-.achv-card__photo:focus-visible,
-.achv-card__cert-image:focus-visible,
+.achv-tile__image:focus-visible,
 .achv-nav:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
@@ -231,7 +231,7 @@ section.achievements-section {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background-color: rgba(0, 0, 0, 0.88);
+  background-color: rgba(0, 0, 0, 0.9);
   cursor: zoom-out;
 }
 
@@ -292,11 +292,11 @@ html.achv-lightbox-open {
     padding: 40px 20px 50px;
   }
 
-  .achv-card {
-    flex-basis: 78vw;
+  .achv-tile--photo .achv-tile__image {
+    width: 78vw;
   }
 
-  .achv-toolbar {
-    margin-top: 14px;
+  .achv-tile--certificate .achv-tile__image img {
+    height: 280px;
   }
 }

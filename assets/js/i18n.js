@@ -38,10 +38,13 @@
       "With strong curiosity and a passion for learning, I strive to turn ideas into digital work that is engaging, functional, and meaningful. Through this portfolio, I want to share my journey, my experiences, and the work I have created.",
 
     "achievements.title": "My <span>Achievements</span>",
-    "achv.certificate": "Certificate",
+    "achv.photos": "Photos",
+    "achv.certificates": "Certificates",
     "achv.enlarge": "Click to enlarge",
-    "achv.prev": "Previous achievement",
-    "achv.next": "Next achievement",
+    "achv.prevPhoto": "Previous photo",
+    "achv.nextPhoto": "Next photo",
+    "achv.prevCert": "Previous certificate",
+    "achv.nextCert": "Next certificate",
     "achv.close": "Close",
 
     "projects.title": "My <span>Projects</span>",
