@@ -75,7 +75,7 @@ const PROJECTS = {
         id: "Website untuk menyimpan video dan foto dari postingan publik Instagram, TikTok, dan Pinterest.",
         en: "A website for saving videos and photos from public Instagram, TikTok and Pinterest posts.",
       },
-      image: "",
+      image: "assets/img/projects/social-saver.webp",
       web: "",
       app: "",
     },
