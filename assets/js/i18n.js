@@ -3,7 +3,8 @@
 // The Indonesian text lives in index.html and is read from the page when it
 // loads, so only the English text is kept here. Every element marked with
 // data-i18n="key" gets its content from the matching key below, and
-// data-i18n-title="key" does the same for the element's tooltip.
+// data-i18n-title="key" does the same for the element's tooltip, and
+// data-i18n-aria="key" for its screen-reader label (aria-label).
 (function () {
   const STORAGE_KEY = "portfolio-lang";
 
@@ -47,7 +48,8 @@
     "projects.btnWeb": "View Website",
     "projects.btnApp": "View App",
     "projects.unavailable": "Not available yet",
-    "projects.preview": "Project preview",
+    "projects.prev": "Previous project",
+    "projects.next": "Next project",
     "projects.empty": "Projects in this category are coming soon.",
 
     "footer.copyright":
@@ -58,10 +60,12 @@
 
   const textNodes = document.querySelectorAll("[data-i18n]");
   const titleNodes = document.querySelectorAll("[data-i18n-title]");
+  const ariaNodes = document.querySelectorAll("[data-i18n-aria]");
 
   const id = { "meta.title": document.title };
   textNodes.forEach((el) => (id[el.dataset.i18n] = el.innerHTML.trim()));
   titleNodes.forEach((el) => (id[el.dataset.i18nTitle] = el.title));
+  ariaNodes.forEach((el) => (id[el.dataset.i18nAria] = el.getAttribute("aria-label")));
 
   const dictionaries = { id, en };
 
@@ -78,6 +82,10 @@
     titleNodes.forEach((el) => {
       const value = dict[el.dataset.i18nTitle];
       if (value !== undefined) el.title = value;
+    });
+    ariaNodes.forEach((el) => {
+      const value = dict[el.dataset.i18nAria];
+      if (value !== undefined) el.setAttribute("aria-label", value);
     });
 
     document.title = dict["meta.title"];

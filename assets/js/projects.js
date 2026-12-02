@@ -19,10 +19,13 @@ const CATEGORIES = [
 //   app   : app link (Play Store, App Store, APK download...), or "" if none
 //
 // A link left as "" shows its button greyed out as "not available yet".
+// A category with more than one project shows them in a slider.
 const PROJECTS = {
   web: [
-    // Placeholder so the layout is visible; replace with real projects.
-    { title: "Contoh Proyek", image: "", web: "", app: "" },
+    // Placeholders so the slider is visible; replace with real projects.
+    { title: "Contoh Proyek 1", image: "", web: "", app: "" },
+    { title: "Contoh Proyek 2", image: "", web: "", app: "" },
+    { title: "Contoh Proyek 3", image: "", web: "", app: "" },
   ],
   game: [],
   uiux: [],
@@ -91,21 +94,114 @@ const PROJECTS = {
     );
   }
 
-  function projectItem(project) {
+  function projectItem(project, index, total) {
+    // Without an image, the box shows the project name.
     const preview = project.image
       ? el("img", { src: project.image, alt: project.title, loading: "lazy" })
       : el("div", { class: "project-item__placeholder" }, [
           el("i", { class: "fa-regular fa-image", "aria-hidden": "true" }),
-          el("span", { "data-i18n": "projects.preview", html: "Pratinjau proyek" }),
+          el("span", {}, [document.createTextNode(project.title)]),
         ]);
 
-    return el("article", { class: "project-item", "aria-label": project.title }, [
+    return el("article", {
+      class: "project-item",
+      role: "group",
+      "aria-roledescription": "slide",
+      "aria-label": `${project.title} (${index + 1} / ${total})`,
+    }, [
       el("div", { class: "project-item__preview" }, [preview]),
       el("div", { class: "project-item__links" }, [
         linkButton(project.web, "fa-globe", "projects.btnWeb", "Lihat Website"),
         linkButton(project.app, "fa-mobile-screen", "projects.btnApp", "Lihat Aplikasi"),
       ]),
     ]);
+  }
+
+  // Slider: one project per slide. Swipe or scroll sideways on touchpads and
+  // phones; arrow buttons, dots and the keyboard arrows work everywhere.
+  function projectCarousel(items, category) {
+    const slides = items.map((project, i) => projectItem(project, i, items.length));
+    const track = el(
+      "div",
+      { class: "project-carousel__track", tabindex: "0", "aria-label": category.title.replace(/&amp;/g, "&") },
+      slides
+    );
+    const carousel = el(
+      "div",
+      { class: "project-carousel", role: "region", "aria-roledescription": "carousel" },
+      [track]
+    );
+    if (items.length < 2) return carousel;
+
+    carousel.classList.add("has-nav");
+
+    const navButton = (dir, icon, key, label) =>
+      el(
+        "button",
+        {
+          type: "button",
+          class: `project-carousel__nav project-carousel__nav--${dir}`,
+          title: label,
+          "aria-label": label,
+          "data-i18n-title": key,
+          "data-i18n-aria": key,
+        },
+        [el("i", { class: `fa-solid ${icon}`, "aria-hidden": "true" })]
+      );
+    const prev = navButton("prev", "fa-chevron-left", "projects.prev", "Proyek sebelumnya");
+    const next = navButton("next", "fa-chevron-right", "projects.next", "Proyek berikutnya");
+
+    // The arrows sit on the preview box; this overlay has the box's shape.
+    carousel.appendChild(el("div", { class: "project-carousel__overlay" }, [prev, next]));
+
+    const dots = slides.map((_, i) =>
+      el("button", {
+        type: "button",
+        class: "project-carousel__dot",
+        "aria-label": `${i + 1} / ${slides.length}`,
+      })
+    );
+    carousel.appendChild(el("div", { class: "project-carousel__dots" }, dots));
+
+    let current = 0;
+
+    function goTo(index) {
+      const i = Math.max(0, Math.min(slides.length - 1, index));
+      track.scrollTo({ left: slides[i].offsetLeft, behavior: "smooth" });
+    }
+
+    function update() {
+      // Distance between two slides; 0 until the slider has been laid out.
+      const step = slides[1].offsetLeft - slides[0].offsetLeft;
+      const index = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === current)));
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    }
+
+    prev.addEventListener("click", () => goTo(current - 1));
+    next.addEventListener("click", () => goTo(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+    track.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(current - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(current + 1);
+      }
+    });
+
+    let frame = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    });
+    window.addEventListener("resize", update);
+    update();
+
+    return carousel;
   }
 
   const page = document.getElementById("categoryPage");
@@ -119,7 +215,7 @@ const PROJECTS = {
 
     const items = PROJECTS[category.key] || [];
     const body = items.length
-      ? el("div", { class: "project-grid" }, items.map(projectItem))
+      ? projectCarousel(items, category)
       : el("p", {
           class: "project-panel__empty",
           "data-i18n": "projects.empty",
