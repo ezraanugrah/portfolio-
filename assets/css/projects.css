@@ -85,7 +85,7 @@ section.category-page {
 /* ---- Project slider: one wide project per slide ---- */
 .project-carousel {
   position: relative;
-  max-width: 1100px;
+  max-width: 820px;
   margin: 0 auto;
 }
 

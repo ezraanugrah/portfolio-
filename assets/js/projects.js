@@ -22,6 +22,8 @@ const CATEGORIES = [
 //           For a Mac and a Windows version, give both:
 //           { mac: "assets/apps/App.dmg", windows: "assets/apps/App.exe" }
 //           and the button opens a small menu to pick one.
+//   appLocked : true keeps the download button locked ("coming soon")
+//           even when app files are set
 //
 // A link left as "" shows its button greyed out as "not available yet".
 // A category with more than one project shows them in a slider.
@@ -36,6 +38,8 @@ const PROJECTS = {
         mac: "assets/apps/SAGI-WORSHIP.dmg",
         windows: "assets/apps/SAGI-WORSHIP.exe",
       },
+      // Downloads are switched off for now; set to false to open them.
+      appLocked: true,
     },
   ],
   game: [],
@@ -111,8 +115,23 @@ const PROJECTS = {
     { key: "windows", icon: "fa-windows", label: "Windows (.exe)" },
   ];
 
-  function downloadButton(app) {
+  function downloadButton(app, locked) {
     const label = ["projects.btnApp", "Unduh Aplikasi"];
+    if (locked) {
+      return el(
+        "span",
+        {
+          class: "project-item__link is-disabled",
+          "aria-disabled": "true",
+          title: "Segera hadir",
+          "data-i18n-title": "projects.locked",
+        },
+        [
+          el("i", { class: "fa-solid fa-lock", "aria-hidden": "true" }),
+          el("span", { "data-i18n": label[0], html: label[1] }),
+        ]
+      );
+    }
     if (!app || typeof app === "string") {
       return linkButton(app, "fa-download", ...label, true);
     }
@@ -172,7 +191,7 @@ const PROJECTS = {
       el("div", { class: "project-item__preview" }, [preview]),
       el("div", { class: "project-item__links" }, [
         linkButton(project.web, "fa-globe", "projects.btnWeb", "Website"),
-        downloadButton(project.app),
+        downloadButton(project.app, project.appLocked),
       ]),
     ]);
   }

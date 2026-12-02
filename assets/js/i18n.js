@@ -48,6 +48,7 @@
     "projects.btnWeb": "Website",
     "projects.btnApp": "Download App",
     "projects.unavailable": "Not available yet",
+    "projects.locked": "Coming soon",
     "projects.prev": "Previous project",
     "projects.next": "Next project",
     "projects.empty": "Projects in this category are coming soon.",
