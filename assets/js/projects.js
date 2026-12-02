@@ -71,8 +71,16 @@ const PROJECTS = {
     },
   ],
   game: [
-    // Images and app files to follow.
-    { title: "7KAIH'ABA", image: "assets/img/projects/7kaih-aba.webp", app: "" },
+    {
+      title: "7KAIH'ABA",
+      image: "assets/img/projects/7kaih-aba.webp",
+      // Files are too big for the site, so they live in a GitHub release.
+      app: {
+        mac: "https://github.com/ezraanugrah/portfolio-/releases/download/7kaih-aba-v1.0/7KAIHABA-1.0-mac.dmg",
+        windows: "https://github.com/ezraanugrah/portfolio-/releases/download/7kaih-aba-v1.0/7KAIHABA-1.0-win.exe",
+        android: "https://github.com/ezraanugrah/portfolio-/releases/download/7kaih-aba-v1.0/7KAIHABA-1.0-android.apk",
+      },
+    },
     { title: "Game ARMamalia", image: "", app: "" },
     { title: "JGAR", image: "", app: "" },
   ],
