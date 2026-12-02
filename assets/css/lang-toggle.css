@@ -59,3 +59,14 @@
     padding-bottom: 80px;
   }
 }
+
+/* Four menu items have to fit next to each other on phones. */
+@media only screen and (max-width: 768px) {
+  header ul li {
+    margin-right: 16px;
+  }
+
+  header ul li a {
+    font-size: 14px;
+  }
+}

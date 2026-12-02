@@ -13,6 +13,7 @@
 
     "nav.home": "Home",
     "nav.about": "About",
+    "nav.achievements": "Achievements",
     "nav.projects": "Projects",
 
     "hero.greeting": "Hi, There!",
@@ -35,6 +36,13 @@
       "I enjoy combining creativity and technology through graphic design, video editing, UI/UX design, and building interactive media and applications. I am also actively exploring website and app development and the use of Artificial Intelligence (AI).",
     "about.p3":
       "With strong curiosity and a passion for learning, I strive to turn ideas into digital work that is engaging, functional, and meaningful. Through this portfolio, I want to share my journey, my experiences, and the work I have created.",
+
+    "achievements.title": "My <span>Achievements</span>",
+    "achv.certificate": "Certificate",
+    "achv.enlarge": "Click to enlarge",
+    "achv.prev": "Previous achievement",
+    "achv.next": "Next achievement",
+    "achv.close": "Close",
 
     "projects.title": "My <span>Projects</span>",
     "projects.web": "💻 Web &amp; Application Development",

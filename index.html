@@ -30,6 +30,7 @@
 
     <!-- Projects and language toggle (shared by all themes) -->
     <link rel="stylesheet" href="./assets/css/projects.css">
+    <link rel="stylesheet" href="./assets/css/achievements.css">
     <link rel="stylesheet" href="./assets/css/lang-toggle.css">
 
 </head>
@@ -44,6 +45,9 @@
                 </li>
                 <li>
                     <a href="#about" data-i18n="nav.about">Tentang</a>
+                </li>
+                <li>
+                    <a href="#achievements" data-i18n="nav.achievements">Prestasi</a>
                 </li>
                 <li>
                     <a href="#projects" data-i18n="nav.projects">Proyek</a>
@@ -131,6 +135,12 @@
 
         </section>
 
+        <!-- Achievements Section: cards are built by assets/js/achievements.js -->
+        <section class="achievements-section" id="achievements">
+            <h2 data-i18n="achievements.title">Prestasi <span>Saya</span></h2>
+            <div class="achv-track" id="achievementList"></div>
+        </section>
+
         <!-- Projects Section -->
         <section class="projects-section" id="projects">
             <h2 data-i18n="projects.title">Proyek <span>Saya</span></h2>
@@ -153,6 +163,7 @@
     <!-- JS -->
     <script src="./assets/js/script.js"></script>
     <script src="./assets/js/projects.js"></script>
+    <script src="./assets/js/achievements.js"></script>
     <script src="./assets/js/i18n.js"></script>
 
 </body>

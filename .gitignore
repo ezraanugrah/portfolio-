@@ -12,3 +12,6 @@ dist/
 
 # Social Saver Android build output (the finished APK goes to assets/apps/)
 tools/social-saver-android/build/
+
+# Original certificate files; the site uses the processed images in assets/img/achievements/
+serifikat/
