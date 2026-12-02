@@ -22,10 +22,12 @@ const CATEGORIES = [
 // A category with more than one project shows them in a slider.
 const PROJECTS = {
   web: [
-    // Placeholders so the slider is visible; replace with real projects.
-    { title: "Contoh Proyek 1", image: "", web: "", app: "" },
-    { title: "Contoh Proyek 2", image: "", web: "", app: "" },
-    { title: "Contoh Proyek 3", image: "", web: "", app: "" },
+    {
+      title: "SAGI WORSHIP - Worship Presentation Software",
+      image: "assets/img/projects/sagi-worship.webp",
+      web: "",
+      app: "",
+    },
   ],
   game: [],
   uiux: [],
