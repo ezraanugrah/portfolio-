@@ -58,6 +58,15 @@ const PROJECTS = {
         mac: "assets/apps/LaptopHealthCheck-0.1.0-universal.dmg",
       },
     },
+    {
+      title: "Clean Smart - Storage Cleaner Application",
+      image: "assets/img/projects/clean-smart.webp",
+      web: "",
+      // Mac version 1.1.0 (Intel and Apple Silicon, macOS 14 or newer).
+      app: {
+        mac: "assets/apps/CleanSmart-1.1.0.dmg",
+      },
+    },
   ],
   game: [],
   uiux: [],
