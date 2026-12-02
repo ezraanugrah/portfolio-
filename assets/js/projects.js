@@ -26,7 +26,8 @@ const PROJECTS = {
       title: "SAGI WORSHIP - Worship Presentation Software",
       image: "assets/img/projects/sagi-worship.webp",
       web: "https://sagi-worship.vercel.app/",
-      app: "",
+      // The app is the installable web app (PWA) served from the same address.
+      app: "https://sagi-worship.vercel.app/",
     },
   ],
   game: [],
