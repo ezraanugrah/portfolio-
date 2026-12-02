@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<!--
+  Print version of the portfolio, used to make the PDF (A4 pages) and the
+  single long image. See export.sh. Open with ?mode=image for the image
+  layout (one continuous column, no page breaks).
+-->
+<head>
+<meta charset="utf-8">
+<title>Portofolio — Ezra Alfa Anugrahni</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>if (new URLSearchParams(location.search).get("mode") === "image") document.documentElement.classList.add("long");</script>
+<style>
+  :root {
+    --ink: #1b1f24;
+    --ink-soft: #22282f;
+    --text: #2a3038;
+    --muted: #66707c;
+    --line: #e4e8ee;
+    --accent: #12bdff;
+    --accent-dark: #0a8fc4;
+    --gold: #f2c94c;
+    --paper: #ffffff;
+    --soft: #f4f7fa;
+  }
+
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm;
+    @bottom-left {
+      content: "Ezra Alfa Anugrahni · Portofolio";
+      font-family: Poppins, sans-serif;
+      font-size: 7.5pt;
+      color: #8a929c;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: Poppins, sans-serif;
+      font-size: 7.5pt;
+      color: #8a929c;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: Poppins, sans-serif;
+    color: var(--text);
+    background: var(--paper);
+    font-size: 9.5pt;
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: var(--ink);
+    color: #fff;
+    padding: 22mm 20mm 18mm;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    break-after: page;
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    width: 150mm;
+    height: 150mm;
+    right: -55mm;
+    top: -45mm;
+    border-radius: 50%;
+    border: 18mm solid rgba(18, 189, 255, 0.08);
+  }
+
+  .cover__brand {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    font-size: 9pt;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9fb0c0;
+  }
+
+  .cover__brand img { width: 12mm; height: 12mm; border-radius: 50%; }
+
+  .cover__hello {
+    margin-top: 34mm;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 12pt;
+  }
+
+  .cover__name {
+    font-size: 40pt;
+    line-height: 1.08;
+    font-weight: 800;
+    margin-top: 3mm;
+  }
+
+  .cover__name span { color: var(--accent); }
+
+  .cover__role {
+    margin-top: 6mm;
+    display: inline-flex;
+    align-items: center;
+    gap: 3mm;
+    padding: 2mm 5mm;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    font-size: 10pt;
+    font-weight: 500;
+    width: fit-content;
+  }
+
+  .cover__intro {
+    margin-top: 9mm;
+    max-width: 150mm;
+    color: #c4ccd5;
+    font-size: 10.5pt;
+    line-height: 1.75;
+  }
+
+  .stats {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4mm;
+  }
+
+  .stat {
+    background: var(--ink-soft);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 4mm;
+    padding: 5mm 4mm;
+  }
+
+  .stat b {
+    display: block;
+    font-size: 22pt;
+    line-height: 1.1;
+    color: var(--accent);
+  }
+
+  .stat span { font-size: 8.5pt; color: #c4ccd5; }
+
+  .contact {
+    margin-top: 7mm;
+    padding-top: 6mm;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3mm 8mm;
+    font-size: 9pt;
+    color: #dfe5ec;
+  }
+
+  .contact a { display: flex; align-items: center; gap: 3mm; }
+
+  .contact i {
+    width: 7mm;
+    height: 7mm;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(18, 189, 255, 0.14);
+    color: var(--accent);
+    font-size: 9pt;
+  }
+
+  /* ---------- Sections ---------- */
+  .section { margin-bottom: 9mm; }
+  .section--new-page { break-before: page; }
+
+  .section__head {
+    display: flex;
+    align-items: baseline;
+    gap: 4mm;
+    margin-bottom: 5mm;
+  }
+
+  .section__num {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .section__title {
+    font-size: 19pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .section__title span { color: var(--accent); }
+
+  .section__rule {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    align-self: center;
+  }
+
+  .about p { margin-bottom: 3mm; text-align: justify; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 4mm; }
+
+  .skill {
+    padding: 1.5mm 4mm;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    font-size: 8.5pt;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .skill i { color: var(--accent); margin-right: 1.5mm; }
+
+  /* ---------- Projects ---------- */
+  .category {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    margin: 2mm 0 4mm;
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .category i {
+    width: 8mm;
+    height: 8mm;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    color: var(--accent);
+    font-size: 9pt;
+  }
+
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+    margin-bottom: 7mm;
+  }
+
+  /* One project: banner on the left, text on the right */
+  .project {
+    break-inside: avoid;
+    display: grid;
+    grid-template-columns: 72mm 1fr;
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .project img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; align-self: center; }
+
+  .project__body { padding: 3.5mm 5mm; align-self: center; }
+
+  .project__name { font-size: 11pt; font-weight: 700; color: var(--ink); line-height: 1.3; }
+
+  .project__tag { font-size: 8pt; font-weight: 600; color: var(--accent-dark); margin-bottom: 1.5mm; }
+
+  .project__desc { font-size: 8.5pt; color: var(--text); line-height: 1.55; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-top: 2.5mm; }
+
+  .chip {
+    font-size: 7.5pt;
+    font-weight: 600;
+    padding: 0.6mm 2.5mm;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .chip--award { background: var(--gold); color: var(--ink); }
+
+  /* ---------- Achievements ---------- */
+  .subhead {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 1mm 0 3.5mm;
+  }
+
+  .subhead i { color: var(--accent); }
+
+  .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; margin-bottom: 7mm; }
+
+  .tile { break-inside: avoid; }
+
+  .tile img { display: block; width: 100%; border-radius: 3mm; }
+
+  .photos .tile img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+  .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; align-items: start; }
+
+  .certs-block { break-before: page; }
+
+  .certs .tile img {
+    aspect-ratio: 779 / 1100;
+    object-fit: contain;
+    background: var(--soft);
+    border: 1px solid var(--line);
+  }
+
+  .tile__caption { margin-top: 2mm; }
+
+  .badge {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 0.4mm 2.2mm;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+
+  .badge--winner { background: var(--gold); color: var(--ink); }
+  .badge--scholarship { background: var(--accent); color: #fff; }
+  .badge--participant { background: #e8ecf1; color: #4b5563; }
+
+  .tile__title { font-size: 9pt; font-weight: 700; color: var(--ink); line-height: 1.35; margin-top: 1mm; }
+  .tile__meta { font-size: 7.5pt; color: var(--muted); line-height: 1.45; }
+
+  .closing {
+    break-inside: avoid;
+    margin-top: 8mm;
+    padding: 6mm 7mm;
+    border-radius: 4mm;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6mm;
+  }
+
+  .closing b { font-size: 12pt; display: block; }
+  .closing span { font-size: 8.5pt; color: #c4ccd5; }
+  .closing a { color: var(--accent); font-weight: 600; font-size: 9.5pt; white-space: nowrap; }
+
+  /* ---------- Long image layout (?mode=image) ---------- */
+  html.long { background: #fff; }
+  html.long body { width: 100%; }
+  html.long .cover { height: auto; min-height: 0; padding-bottom: 16mm; break-after: auto; }
+  html.long .cover__hello { margin-top: 20mm; }
+  html.long .stats { margin-top: 14mm; }
+  html.long main { padding: 14mm 15mm 16mm; }
+  html.long .section--new-page,
+  html.long .certs-block { break-before: auto; margin-top: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<section class="cover">
+  <div class="cover__brand">
+    <img src="../../assets/img/favicon.png" alt="">
+    Portofolio · 2026
+  </div>
+
+  <p class="cover__hello">Halo!</p>
+  <h1 class="cover__name">Saya <span>Ezra Alfa</span><br><span>Anugrahni</span></h1>
+  <p class="cover__role"><i class="fa-solid fa-wand-magic-sparkles"></i> Creative Developer</p>
+
+  <p class="cover__intro">
+    Mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta yang memiliki ketertarikan pada bidang
+    multimedia kreatif, desain visual, dan teknologi digital. Saya senang menggabungkan kreativitas dan
+    teknologi untuk mewujudkan ide menjadi karya yang menarik, fungsional, dan bermakna.
+  </p>
+
+  <div class="stats">
+    <div class="stat"><b>7</b><span>Proyek aplikasi &amp; game</span></div>
+    <div class="stat"><b>4</b><span>Juara lomba</span></div>
+    <div class="stat"><b>1</b><span>Beasiswa mahasiswa berprestasi</span></div>
+    <div class="stat"><b>6</b><span>Sertifikat</span></div>
+  </div>
+
+  <div class="contact">
+    <a href="https://ezraportfolio-eta.vercel.app/"><i class="fa-solid fa-globe"></i> ezraportfolio-eta.vercel.app</a>
+    <a href="https://www.instagram.com/zra.ezra9"><i class="fa-brands fa-instagram"></i> @zra.ezra9</a>
+    <a href="https://www.tiktok.com/@alvangezra"><i class="fa-brands fa-tiktok"></i> @alvangezra</a>
+    <a href="https://www.facebook.com/profile.php?id=100095214063297"><i class="fa-brands fa-facebook-f"></i> Ezra Alfa Anugrahni</a>
+  </div>
+</section>
+
+<main>
+
+  <!-- About -->
+  <section class="section about">
+    <div class="section__head">
+      <span class="section__num">01</span>
+      <h2 class="section__title">Tentang <span>Saya</span></h2>
+      <span class="section__rule"></span>
+    </div>
+    <p>
+      Halo! Saya Ezra Alfa Anugrahni, mahasiswa S1 Sistem Informasi Universitas Amikom Yogyakarta yang memiliki
+      ketertarikan pada dunia multimedia kreatif, desain visual, dan pengembangan teknologi digital.
+    </p>
+    <p>
+      Saya senang menggabungkan kreativitas dan teknologi melalui desain grafis, video editing, UI/UX design, serta
+      pengembangan media dan aplikasi interaktif. Saya juga aktif mengeksplorasi pengembangan website, aplikasi,
+      dan pemanfaatan Artificial Intelligence (AI).
+    </p>
+    <p>
+      Dengan rasa ingin tahu dan semangat belajar yang tinggi, saya berusaha mengubah berbagai ide menjadi karya
+      digital yang menarik, fungsional, dan bermakna. Melalui portofolio ini, saya ingin membagikan perjalanan,
+      pengalaman, serta karya yang telah saya kembangkan.
+    </p>
+    <div class="skills">
+      <span class="skill"><i class="fa-solid fa-pen-nib"></i>Desain Grafis</span>
+      <span class="skill"><i class="fa-solid fa-film"></i>Video Editing</span>
+      <span class="skill"><i class="fa-solid fa-camera"></i>Content Creation</span>
+      <span class="skill"><i class="fa-solid fa-object-group"></i>UI/UX Design</span>
+      <span class="skill"><i class="fa-solid fa-code"></i>Pengembangan Web &amp; Aplikasi</span>
+      <span class="skill"><i class="fa-solid fa-vr-cardboard"></i>Media Interaktif &amp; AR</span>
+      <span class="skill"><i class="fa-solid fa-robot"></i>Artificial Intelligence (AI)</span>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section">
+    <div class="section__head">
+      <span class="section__num">02</span>
+      <h2 class="section__title">Proyek <span>Saya</span></h2>
+      <span class="section__rule"></span>
+    </div>
+
+    <h3 class="category"><i class="fa-solid fa-code"></i> Pengembangan Web &amp; Aplikasi</h3>
+    <div class="project-list">
+      <article class="project">
+        <img src="../../assets/img/projects/sagi-worship.webp" alt="SAGI WORSHIP">
+        <div class="project__body">
+          <h4 class="project__name">SAGI WORSHIP</h4>
+          <p class="project__tag">Worship Presentation Software</p>
+          <p class="project__desc">Aplikasi presentasi ibadah untuk menampilkan lirik lagu, media, dan playlist ke layar proyektor.</p>
+          <div class="chips"><span class="chip">Web App</span><span class="chip">macOS</span><span class="chip">Windows</span></div>
+        </div>
+      </article>
+      <article class="project">
+        <img src="../../assets/img/projects/laptop-health-check.webp" alt="Laptop Health Check">
+        <div class="project__body">
+          <h4 class="project__name">Laptop Health Check</h4>
+          <p class="project__tag">Hardware Diagnostic Software</p>
+          <p class="project__desc">Diagnostik kesehatan hardware laptop: CPU, RAM, baterai, SSD, suhu, dan kipas, dilengkapi tes interaktif, cek keamanan, dan laporan. 100% offline.</p>
+          <div class="chips"><span class="chip">macOS</span><span class="chip">Windows (segera)</span></div>
+        </div>
+      </article>
+      <article class="project">
+        <img src="../../assets/img/projects/clean-smart.webp" alt="Clean Smart">
+        <div class="project__body">
+          <h4 class="project__name">Clean Smart</h4>
+          <p class="project__tag">Storage Cleaner Application</p>
+          <p class="project__desc">Pembersih penyimpanan Mac yang menemukan sisa aplikasi, cache sistem, file duplikat, dan file besar secara aman.</p>
+          <div class="chips"><span class="chip">macOS 14+</span></div>
+        </div>
+      </article>
+      <article class="project">
+        <img src="../../assets/img/projects/social-saver.webp" alt="Social Saver">
+        <div class="project__body">
+          <h4 class="project__name">Social Saver</h4>
+          <p class="project__tag">Social Media Downloader</p>
+          <p class="project__desc">Aplikasi berbasis web untuk mengunduh gambar dan video serta mengonversi video menjadi audio (MP3) dari Instagram, TikTok, dan Pinterest.</p>
+          <div class="chips"><span class="chip">Web</span><span class="chip">Android</span></div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="category"><i class="fa-solid fa-gamepad"></i> Game &amp; Media Interaktif</h3>
+    <div class="project-list">
+      <article class="project">
+        <img src="../../assets/img/projects/7kaih-aba.webp" alt="7KAIH'ABA">
+        <div class="project__body">
+          <h4 class="project__name">7KAIH'ABA</h4>
+          <p class="project__tag">7 Kebiasaan Anak Indonesia Hebat</p>
+          <p class="project__desc">Media pembelajaran interaktif untuk mengenalkan 7 kebiasaan anak Indonesia hebat kepada anak TK (3–5 tahun), dengan 3 kategori permainan.</p>
+          <div class="chips"><span class="chip">Android</span><span class="chip">macOS</span><span class="chip">Windows</span></div>
+        </div>
+      </article>
+      <article class="project">
+        <img src="../../assets/img/projects/ar-mamalia.webp" alt="AR Mamalia">
+        <div class="project__body">
+          <h4 class="project__name">AR Mamalia</h4>
+          <p class="project__tag">Explore the World</p>
+          <p class="project__desc">Game edukasi interaktif pengenalan hewan mamalia berbasis Augmented Reality, tersedia dalam dua bahasa (Indonesia/English).</p>
+          <div class="chips"><span class="chip">Android</span><span class="chip">AR</span><span class="chip chip--award">Juara 3 ARCADIA 2026</span></div>
+        </div>
+      </article>
+      <article class="project">
+        <img src="../../assets/img/projects/jgar.webp" alt="JGAR">
+        <div class="project__body">
+          <h4 class="project__name">JGAR</h4>
+          <p class="project__tag">Aplikasi Informasi &amp; Media Interaktif Jenang Gemi</p>
+          <p class="project__desc">Aplikasi berbasis AR untuk menjelajahi produk Jenang Gemi (JG_BUBUR, JG_JAMU, JG_SHAKE), dilengkapi video dan informasi produk.</p>
+          <div class="chips"><span class="chip">Android</span><span class="chip">AR</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="section section--new-page">
+    <div class="section__head">
+      <span class="section__num">03</span>
+      <h2 class="section__title">Prestasi <span>Saya</span></h2>
+      <span class="section__rule"></span>
+    </div>
+
+    <h3 class="subhead"><i class="fa-solid fa-camera"></i> Foto</h3>
+    <div class="photos">
+      <figure class="tile">
+        <img src="../../assets/img/achievements/pimaposma-2025-photo.jpg" alt="PIMAPOSMA 2025">
+        <figcaption class="tile__caption"><span class="badge badge--winner">Juara 2</span>
+          <p class="tile__title">Lomba UI/UX · Tim Duokom</p>
+          <p class="tile__meta">PIMAPOSMA 2025 · Universitas Amikom Yogyakarta · 30 Nov – 1 Des 2025</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="../../assets/img/achievements/gemasi-2025-photo.jpg" alt="Gemasi 2025">
+        <figcaption class="tile__caption"><span class="badge badge--winner">Juara 3</span>
+          <p class="tile__title">Kategori UI/UX · KlikPusApp</p>
+          <p class="tile__meta">Gemasi 2025 – Empowering Innovation · S1 Sistem Informasi, Amikom · Januari 2025</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="../../assets/img/achievements/ercomm-2025-photo.jpg" alt="ERCOMM Festival 2025">
+        <figcaption class="tile__caption"><span class="badge badge--winner">Juara 3</span>
+          <p class="tile__title">Marketing Plan</p>
+          <p class="tile__meta">ERCOMM Festival 2025</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="../../assets/img/achievements/beasiswa-photo.jpg" alt="Beasiswa Mahasiswa Berprestasi">
+        <figcaption class="tile__caption"><span class="badge badge--scholarship">Beasiswa</span>
+          <p class="tile__title">Mahasiswa Berprestasi</p>
+          <p class="tile__meta">Universitas Amikom Yogyakarta</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="certs-block">
+    <h3 class="subhead"><i class="fa-solid fa-award"></i> Sertifikat</h3>
+    <div class="certs">
+      <figure class="tile">
+        <img src="../../assets/img/achievements/arcadia-2026-cert.jpg" alt="Sertifikat ARCADIA 2026">
+        <figcaption class="tile__caption"><span class="badge badge--winner">Juara 3</span>
+          <p class="tile__title">Media Interaktif &amp; AR/VR</p>
+          <p class="tile__meta">ARCADIA 2026 · Game AR Mamalia</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="../../assets/img/achievements/pimaposma-2025-cert.jpg" alt="Sertifikat PIMAPOSMA 2025">
+        <figcaption class="tile__caption"><span class="badge badge--winner">Juara 2</span>
+          <p class="tile__title">Lomba UI/UX</p>
+          <p class="tile__meta">PIMAPOSMA 2025</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="../../assets/img/achievements/gemasi-2025-cert.jpg" alt="Sertifikat Gemasi 2025">
+        <figcaption class="tile__caption"><span class="badge badge--winner">Juara 3</span>
+          <p class="tile__title">Kategori UI/UX</p>
+          <p class="tile__meta">Gemasi 2025 · KlikPusApp</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="../../assets/img/achievements/pimaposma-2024-cert.jpg" alt="Sertifikat PIMAPOSMA 2024">
+        <figcaption class="tile__caption"><span class="badge badge--participant">Peserta</span>
+          <p class="tile__title">Lomba Poster</p>
+          <p class="tile__meta">PIMAPOSMA 2024 · 26–28 Nov 2024</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="../../assets/img/achievements/study-usa-2023-cert.jpg" alt="Sertifikat Study in USA Scholarship">
+        <figcaption class="tile__caption"><span class="badge badge--participant">Peserta</span>
+          <p class="tile__title">Sosialisasi Study in USA Scholarship</p>
+          <p class="tile__meta">Universitas Amikom Yogyakarta · Desember 2023</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="../../assets/img/achievements/stadium-general-2023-cert.jpg" alt="Sertifikat Stadium General 2023">
+        <figcaption class="tile__caption"><span class="badge badge--participant">Peserta</span>
+          <p class="tile__title">Stadium General Sistem Informasi</p>
+          <p class="tile__meta">Transformasi Digital Pariwisata dengan Virtual Experience · 9 Nov 2023</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="closing">
+      <div>
+        <b>Terima kasih telah melihat portofolio saya</b>
+        <span>Karya lengkap, aplikasi, dan unduhan tersedia di website portofolio.</span>
+      </div>
+      <a href="https://ezraportfolio-eta.vercel.app/"><i class="fa-solid fa-arrow-up-right-from-square"></i> ezraportfolio-eta.vercel.app</a>
+    </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Lets export.sh know the page height once fonts and images are in.
+  Promise.all([document.fonts.ready, ...[...document.images].map((img) =>
+    img.complete ? 0 : new Promise((r) => { img.onload = img.onerror = r; }))]).then(() => {
+    document.documentElement.dataset.height = Math.ceil(document.documentElement.scrollHeight);
+  });
+</script>
+</body>
+</html>
