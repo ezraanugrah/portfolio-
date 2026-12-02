@@ -1,2 +1,6 @@
 .DS_Store
 .vercel
+
+# Build output of the SAGI WORSHIP desktop apps (the finished files go to assets/apps/)
+tools/sagi-worship-mac/build/
+tools/sagi-worship-windows/*.syso

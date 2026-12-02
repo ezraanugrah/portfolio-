@@ -254,6 +254,85 @@ a.project-item__link:hover {
   cursor: not-allowed;
 }
 
+/* Download button with a Mac / Windows menu. The menu opens upward, over
+   the preview, because the slider cuts off anything below the buttons. */
+button.project-item__link {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.project-item__link:hover,
+button.project-item__link[aria-expanded="true"] {
+  background-color: var(--primary);
+  color: var(--dark-primary);
+}
+
+.project-item__download {
+  position: relative;
+  width: 38%;
+  min-width: 150px;
+  max-width: 340px;
+}
+
+.project-item__download > .project-item__link {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.project-item__caret {
+  font-size: 11px;
+  transition: transform 0.2s ease 0s;
+}
+
+.project-item__link[aria-expanded="true"] .project-item__caret {
+  transform: rotate(180deg);
+}
+
+.project-item__menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid var(--primary);
+  border-radius: 14px;
+  background-color: var(--dark-secondary, #22282f);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 5;
+}
+
+.project-item__menu[hidden] {
+  display: none;
+}
+
+.project-item__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.project-item__menu-item i {
+  width: 18px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.project-item__menu-item:hover,
+.project-item__menu-item:focus-visible {
+  background-color: var(--primary);
+  color: var(--dark-primary);
+  outline: none;
+}
+
 @media only screen and (max-width: 768px) {
   section.category-page {
     padding: 110px 20px 50px;
@@ -286,5 +365,15 @@ a.project-item__link:hover {
     min-width: 0;
     padding: 9px 10px;
     font-size: 13px;
+  }
+
+  .project-item__download {
+    width: 46%;
+    min-width: 0;
+  }
+
+  /* On narrow screens the menu lines up with the button's right edge. */
+  .project-item__menu {
+    left: auto;
   }
 }

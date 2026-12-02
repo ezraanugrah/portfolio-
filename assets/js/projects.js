@@ -18,7 +18,10 @@ const CATEGORIES = [
 //   web   : website link, or "" if there is none
 //   app   : the app file visitors can download: a file kept in this site,
 //           e.g. "assets/apps/my-app.apk", or a direct download link
-//           (such as a GitHub release file); "" if there is none
+//           (such as a GitHub release file); "" if there is none.
+//           For a Mac and a Windows version, give both:
+//           { mac: "assets/apps/App.dmg", windows: "assets/apps/App.exe" }
+//           and the button opens a small menu to pick one.
 //
 // A link left as "" shows its button greyed out as "not available yet".
 // A category with more than one project shows them in a slider.
@@ -28,8 +31,11 @@ const PROJECTS = {
       title: "SAGI WORSHIP - Worship Presentation Software",
       image: "assets/img/projects/sagi-worship.webp",
       web: "https://sagi-worship.vercel.app/",
-      // SAGI WORSHIP is a web app (PWA) and has no installer file yet.
-      app: "",
+      // Desktop versions built from tools/sagi-worship-mac and tools/sagi-worship-windows.
+      app: {
+        mac: "assets/apps/SAGI-WORSHIP.dmg",
+        windows: "assets/apps/SAGI-WORSHIP.exe",
+      },
     },
   ],
   game: [],
@@ -99,6 +105,55 @@ const PROJECTS = {
     );
   }
 
+  // Download options shown when a project has more than one app file.
+  const PLATFORMS = [
+    { key: "mac", icon: "fa-apple", label: "macOS (.dmg)" },
+    { key: "windows", icon: "fa-windows", label: "Windows (.exe)" },
+  ];
+
+  function downloadButton(app) {
+    const label = ["projects.btnApp", "Unduh Aplikasi"];
+    if (!app || typeof app === "string") {
+      return linkButton(app, "fa-download", ...label, true);
+    }
+
+    const options = PLATFORMS.filter((p) => app[p.key]).map((p) =>
+      el("a", { class: "project-item__menu-item", role: "menuitem", href: app[p.key], download: "" }, [
+        el("i", { class: `fa-brands ${p.icon}`, "aria-hidden": "true" }),
+        el("span", {}, [document.createTextNode(p.label)]),
+      ])
+    );
+    const menu = el("div", { class: "project-item__menu", role: "menu" }, options);
+    menu.hidden = true;
+    const toggle = el(
+      "button",
+      { type: "button", class: "project-item__link", "aria-haspopup": "menu", "aria-expanded": "false" },
+      [
+        el("i", { class: "fa-solid fa-download", "aria-hidden": "true" }),
+        el("span", { "data-i18n": label[0], html: label[1] }),
+        el("i", { class: "fa-solid fa-chevron-up project-item__caret", "aria-hidden": "true" }),
+      ]
+    );
+    const wrapper = el("div", { class: "project-item__download" }, [menu, toggle]);
+
+    const setOpen = (open) => {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    toggle.addEventListener("click", () => setOpen(menu.hidden));
+    options.forEach((option) => option.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("click", (event) => {
+      if (!wrapper.contains(event.target)) setOpen(false);
+    });
+    wrapper.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    return wrapper;
+  }
+
   function projectItem(project, index, total) {
     // Without an image, the box shows the project name.
     const preview = project.image
@@ -117,7 +172,7 @@ const PROJECTS = {
       el("div", { class: "project-item__preview" }, [preview]),
       el("div", { class: "project-item__links" }, [
         linkButton(project.web, "fa-globe", "projects.btnWeb", "Website"),
-        linkButton(project.app, "fa-download", "projects.btnApp", "Unduh Aplikasi", true),
+        downloadButton(project.app),
       ]),
     ]);
   }
