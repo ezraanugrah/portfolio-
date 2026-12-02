@@ -81,7 +81,7 @@ const PROJECTS = {
         android: "https://github.com/ezraanugrah/portfolio-/releases/download/7kaih-aba-v1.0/7KAIHABA-1.0-android.apk",
       },
     },
-    { title: "Game ARMamalia", image: "", app: "" },
+    { title: "Game ARMamalia", image: "assets/img/projects/ar-mamalia.webp", app: "" },
     { title: "JGAR", image: "", app: "" },
   ],
   uiux: [],
