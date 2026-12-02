@@ -90,7 +90,7 @@ const PROJECTS = {
     },
     {
       title: "JGAR",
-      image: "",
+      image: "assets/img/projects/jgar.webp",
       app: {
         android: "https://github.com/ezraanugrah/portfolio-/releases/download/jgar/JGAR-android.apk",
       },
