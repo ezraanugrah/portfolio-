@@ -53,7 +53,10 @@ const PROJECTS = {
       },
       image: "assets/img/projects/laptop-health-check.webp",
       web: "",
-      app: "",
+      // Mac version (Intel and Apple Silicon); add windows: "...exe" when it's ready.
+      app: {
+        mac: "assets/apps/LaptopHealthCheck-0.1.0-universal.dmg",
+      },
     },
   ],
   game: [],
