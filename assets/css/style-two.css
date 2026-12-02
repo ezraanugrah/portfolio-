@@ -420,19 +420,6 @@ footer a {
   transition: all 0.5s ease 0s;
 }
 
-.footer__theme3 {
-  color: #ff29e4;
-  background-color: transparent;
-  border: 1px solid #ff29e4;
-  transition: all 0.5s ease 0s;
-}
-
-.footer__theme3:hover {
-  background-color: #ff29e4;
-  color: #fff;
-  transition: all 0.5s ease 0s;
-}
-
 .active-theme {
   background-color: #ff5555;
   color: white;

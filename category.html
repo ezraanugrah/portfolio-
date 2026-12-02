@@ -16,7 +16,7 @@
     <script>
         try {
             var savedTheme = localStorage.getItem("portfolio-theme");
-            if (/^\.\/assets\/css\/style(-two|-three)?\.css$/.test(savedTheme)) {
+            if (/^\.\/assets\/css\/style(-two)?\.css$/.test(savedTheme)) {
                 document.getElementById("themeStylesheet").href = savedTheme;
             }
         } catch (e) {}
@@ -64,7 +64,6 @@
         <div class="footer-buttons">
             <button data-theme="./assets/css/style.css" class="footer__theme1 active-theme" data-i18n="footer.theme1">Tema 1</button>
             <button data-theme="./assets/css/style-two.css" class="footer__theme2" data-i18n="footer.theme2">Tema 2</button>
-            <button data-theme="./assets/css/style-three.css" class="footer__theme3" data-i18n="footer.theme3">Tema 3</button>
         </div>
 
     </footer>

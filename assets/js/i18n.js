@@ -54,7 +54,6 @@
       "Copyright &copy; 2023 - EzraAlfaAnugrahniSlebeww - All Rights Reserved.",
     "footer.theme1": "Theme 1",
     "footer.theme2": "Theme 2",
-    "footer.theme3": "Theme 3",
   };
 
   const textNodes = document.querySelectorAll("[data-i18n]");
