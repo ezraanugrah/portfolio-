@@ -35,7 +35,8 @@ javac -source 8 -target 8 -Xlint:-options -bootclasspath "$PLATFORM" -d "$BUILD/
 # Align and sign.
 "$TOOLS/zipalign" -p -f 4 "$BUILD/base.apk" "$BUILD/aligned.apk"
 "$TOOLS/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android \
-  --key-pass pass:android --ks-key-alias androiddebugkey --out "$APK" "$BUILD/aligned.apk"
+  --key-pass pass:android --ks-key-alias androiddebugkey --v4-signing-enabled false \
+  --out "$APK" "$BUILD/aligned.apk"
 "$TOOLS/apksigner" verify "$APK"
 
 echo "Built $APK"
