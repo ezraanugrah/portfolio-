@@ -72,7 +72,7 @@ const PROJECTS = {
   ],
   game: [
     // Images and app files to follow.
-    { title: "7KAIH'ABA", image: "", app: "" },
+    { title: "7KAIH'ABA", image: "assets/img/projects/7kaih-aba.webp", app: "" },
     { title: "Game ARMamalia", image: "", app: "" },
     { title: "JGAR", image: "", app: "" },
   ],
