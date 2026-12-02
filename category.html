@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./assets/img/favicon.png">
+    <title>EzraAlfa - Portofolio</title>
+
+    <!-- Font Awesome icons -->
+    <script src="https://kit.fontawesome.com/a9cdbedf57.js" crossorigin="anonymous"></script>
+
+    <!-- Theme (same as the home page; the saved choice is applied right away) -->
+    <link rel="stylesheet" id="themeStylesheet" href="./assets/css/style.css">
+    <script>
+        try {
+            var savedTheme = localStorage.getItem("portfolio-theme");
+            if (/^\.\/assets\/css\/style(-two|-three)?\.css$/.test(savedTheme)) {
+                document.getElementById("themeStylesheet").href = savedTheme;
+            }
+        } catch (e) {}
+    </script>
+
+    <!-- Projects and language toggle (shared by all themes) -->
+    <link rel="stylesheet" href="./assets/css/projects.css">
+    <link rel="stylesheet" href="./assets/css/lang-toggle.css">
+
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <ul>
+                <li>
+                    <a href="index.html#home" data-i18n="nav.home">Beranda</a>
+                </li>
+                <li>
+                    <a href="index.html#about" data-i18n="nav.about">Tentang</a>
+                </li>
+                <li>
+                    <a href="index.html#projects" data-i18n="nav.projects">Proyek</a>
+                </li>
+            </ul>
+        </div>
+
+        <button type="button" class="lang-toggle" id="langToggle">
+            <i class="fa-solid fa-language" aria-hidden="true"></i>
+            <span class="lang-toggle__label">EN</span>
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- Filled in by assets/js/projects.js for the category in ?c=<key> -->
+        <section class="projects-section category-page" id="categoryPage"></section>
+
+    </main>
+
+    <footer>
+        <p data-i18n="footer.copyright">Hak Cipta &copy; 2023 - EzraAlfaAnugrahniSlebeww - Seluruh Hak Dilindungi.</p>
+        <div class="footer-buttons">
+            <button data-theme="./assets/css/style.css" class="footer__theme1 active-theme" data-i18n="footer.theme1">Tema 1</button>
+            <button data-theme="./assets/css/style-two.css" class="footer__theme2" data-i18n="footer.theme2">Tema 2</button>
+            <button data-theme="./assets/css/style-three.css" class="footer__theme3" data-i18n="footer.theme3">Tema 3</button>
+        </div>
+
+    </footer>
+
+    <!-- JS -->
+    <script src="./assets/js/script.js"></script>
+    <script src="./assets/js/projects.js"></script>
+    <script src="./assets/js/i18n.js"></script>
+
+</body>
+
+</html>

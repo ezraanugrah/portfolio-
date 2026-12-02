@@ -15,6 +15,15 @@
 
     <!-- Theme 1 -->
     <link rel="stylesheet" id="themeStylesheet" href="./assets/css/style.css">
+    <script>
+        // Apply the saved theme before the page paints (see assets/js/script.js).
+        try {
+            var savedTheme = localStorage.getItem("portfolio-theme");
+            if (/^\.\/assets\/css\/style(-two|-three)?\.css$/.test(savedTheme)) {
+                document.getElementById("themeStylesheet").href = savedTheme;
+            }
+        } catch (e) {}
+    </script>
 
     <!-- Theme 2 -->
     <!-- <link rel="stylesheet" href="./assets/css/style-two.css"> -->
@@ -22,7 +31,7 @@
     <!-- Theme 3 -->
     <!-- <link rel="stylesheet" href="./assets/css/style-three.css"> -->
 
-    <!-- Project list and language toggle (shared by all themes) -->
+    <!-- Projects and language toggle (shared by all themes) -->
     <link rel="stylesheet" href="./assets/css/projects.css">
     <link rel="stylesheet" href="./assets/css/lang-toggle.css">
 
@@ -127,67 +136,9 @@
         <!-- Projects Section -->
         <section class="projects-section" id="projects">
             <h2 data-i18n="projects.title">Proyek <span>Saya</span></h2>
-            <div class="projects-cards">
-
-            <!-- Web & Application Development -->
-            <div class="projects-card-box" data-category="web">
-                <div class="projects-card-box__icons">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <div class="projects-card-box__desc">
-                    <h4 data-i18n="projects.web">💻 Pengembangan Web &amp; Aplikasi</h4>
-                    <!-- Isi proyek menyusul -->
-                </div>
-            </div>
-
-            <!-- Game & Interactive Media -->
-            <div class="projects-card-box" data-category="game">
-                <div class="projects-card-box__icons">
-                    <i class="fa-solid fa-gamepad"></i>
-                </div>
-                <div class="projects-card-box__desc">
-                    <h4 data-i18n="projects.game">🎮 Game &amp; Media Interaktif</h4>
-                    <!-- Isi proyek menyusul -->
-                </div>
-            </div>
-
-            <!-- UI/UX Design -->
-            <div class="projects-card-box" data-category="uiux">
-                <div class="projects-card-box__icons">
-                    <i class="fa-solid fa-object-group"></i>
-                </div>
-                <div class="projects-card-box__desc">
-                    <h4 data-i18n="projects.uiux">🎨 Desain UI/UX</h4>
-                    <!-- Isi proyek menyusul -->
-                </div>
-            </div>
-
-            <!-- Creative Multimedia -->
-            <div class="projects-card-box" data-category="multimedia">
-                <div class="projects-card-box__icons">
-                    <i class="fa-solid fa-photo-film"></i>
-                </div>
-                <div class="projects-card-box__desc">
-                    <h4 data-i18n="projects.multimedia">🎬 Multimedia Kreatif</h4>
-                    <!-- Isi proyek menyusul -->
-                </div>
-            </div>
-
-            <!-- Business & Innovation -->
-            <div class="projects-card-box" data-category="business">
-                <div class="projects-card-box__icons">
-                    <i class="fa-solid fa-lightbulb"></i>
-                </div>
-                <div class="projects-card-box__desc">
-                    <h4 data-i18n="projects.business">💼 Bisnis &amp; Inovasi</h4>
-                    <!-- Isi proyek menyusul -->
-                </div>
-            </div>
-
-            </div>
-
-            <!-- Filled in by assets/js/projects.js from the PROJECTS list -->
-            <div class="project-panels" id="projectPanels"></div>
+            <!-- Category cards are built by assets/js/projects.js from the CATEGORIES list.
+                 Each card opens category.html?c=<key> with that category's projects. -->
+            <div class="projects-cards" id="projectCategories"></div>
         </section>
 
     </main>

@@ -1,5 +1,16 @@
-// Projects shown under each category in "My Projects".
+// Categories and projects for "My Projects".
 //
+// CATEGORIES are the cards on the home page, in order. Each card opens
+// category.html?c=<key>, which lists that category's projects.
+// Titles here are Indonesian; the English ones are in i18n.js ("projects.<key>").
+const CATEGORIES = [
+  { key: "web", icon: "fa-code", title: "💻 Pengembangan Web &amp; Aplikasi" },
+  { key: "game", icon: "fa-gamepad", title: "🎮 Game &amp; Media Interaktif" },
+  { key: "uiux", icon: "fa-object-group", title: "🎨 Desain UI/UX" },
+  { key: "multimedia", icon: "fa-photo-film", title: "🎬 Multimedia Kreatif" },
+  { key: "business", icon: "fa-lightbulb", title: "💼 Bisnis &amp; Inovasi" },
+];
+
 // To add a project, copy one { ... } block into the right category:
 //   title : project name (used as the image's alt text)
 //   image : preview image path, e.g. "assets/img/projects/my-app.png"
@@ -20,12 +31,8 @@ const PROJECTS = {
 };
 
 (function () {
-  const cards = [...document.querySelectorAll(".projects-card-box[data-category]")];
-  const container = document.getElementById("projectPanels");
-  if (!cards.length || !container) return;
-
-  // Indonesian is the default text in the page; i18n.js (loaded after this
-  // file) reads it from here and swaps in English using the same data-i18n keys.
+  // Indonesian is the default text; i18n.js (loaded after this file) reads it
+  // from the page and swaps in English using the same data-i18n keys.
   function el(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
     for (const [name, value] of Object.entries(attrs)) {
@@ -35,6 +42,30 @@ const PROJECTS = {
     children.forEach((child) => node.appendChild(child));
     return node;
   }
+
+  // ---- Home page: category cards ----
+
+  function categoryCard(category) {
+    return el("a", { class: "projects-card-box", href: `category.html?c=${category.key}` }, [
+      el("div", { class: "projects-card-box__icons" }, [
+        el("i", { class: `fa-solid ${category.icon}`, "aria-hidden": "true" }),
+      ]),
+      el("div", { class: "projects-card-box__desc" }, [
+        el("h4", { "data-i18n": `projects.${category.key}`, html: category.title }),
+      ]),
+      el("div", { class: "projects-card-box__more" }, [
+        el("span", { "data-i18n": "projects.open", html: "Lihat Proyek" }),
+        el("i", { class: "fa-solid fa-arrow-right", "aria-hidden": "true" }),
+      ]),
+    ]);
+  }
+
+  const cardList = document.getElementById("projectCategories");
+  if (cardList) {
+    CATEGORIES.forEach((category) => cardList.appendChild(categoryCard(category)));
+  }
+
+  // ---- Category page: projects of one category ----
 
   function linkButton(url, icon, i18nKey, label) {
     const content = [
@@ -77,13 +108,16 @@ const PROJECTS = {
     ]);
   }
 
-  const panels = {};
+  const page = document.getElementById("categoryPage");
+  if (page) {
+    const key = new URLSearchParams(location.search).get("c");
+    const category = CATEGORIES.find((c) => c.key === key);
+    if (!category) {
+      location.replace("index.html#projects");
+      return;
+    }
 
-  cards.forEach((card) => {
-    const key = card.dataset.category;
-    const heading = card.querySelector("h4");
-    const items = PROJECTS[key] || [];
-
+    const items = PROJECTS[category.key] || [];
     const body = items.length
       ? el("div", { class: "project-grid" }, items.map(projectItem))
       : el("p", {
@@ -92,54 +126,20 @@ const PROJECTS = {
           html: "Proyek untuk kategori ini segera hadir.",
         });
 
-    const panel = el(
-      "div",
-      { class: "project-panel", id: `panel-${key}`, role: "tabpanel", "aria-labelledby": `tab-${key}` },
-      [
-        el("h3", {
-          class: "project-panel__title",
-          "data-i18n": heading.dataset.i18n,
-          html: heading.innerHTML,
-        }),
-        body,
-      ]
+    page.append(
+      el("a", { class: "category-page__back", href: "index.html#projects" }, [
+        el("i", { class: "fa-solid fa-arrow-left", "aria-hidden": "true" }),
+        el("span", { "data-i18n": "projects.back", html: "Kembali ke Proyek" }),
+      ]),
+      el("div", { class: "category-page__icon" }, [
+        el("i", { class: `fa-solid ${category.icon}`, "aria-hidden": "true" }),
+      ]),
+      el("h2", {
+        class: "category-page__title",
+        "data-i18n": `projects.${category.key}`,
+        html: category.title,
+      }),
+      body
     );
-    panel.hidden = true;
-    container.appendChild(panel);
-    panels[key] = panel;
-
-    // The category cards act as tabs for these panels.
-    card.id = `tab-${key}`;
-    card.setAttribute("role", "tab");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-controls", panel.id);
-  });
-
-  cards[0].parentElement.setAttribute("role", "tablist");
-
-  function select(key, fromUser) {
-    cards.forEach((card) => {
-      const active = card.dataset.category === key;
-      card.classList.toggle("is-active", active);
-      card.setAttribute("aria-selected", String(active));
-    });
-    Object.entries(panels).forEach(([k, panel]) => (panel.hidden = k !== key));
-
-    // On phones the cards are stacked, so bring the opened list into view.
-    if (fromUser && window.matchMedia("(max-width: 768px)").matches) {
-      panels[key].scrollIntoView({ behavior: "smooth", block: "start" });
-    }
   }
-
-  cards.forEach((card) => {
-    card.addEventListener("click", () => select(card.dataset.category, true));
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        select(card.dataset.category, true);
-      }
-    });
-  });
-
-  select(cards[0].dataset.category, false);
 })();

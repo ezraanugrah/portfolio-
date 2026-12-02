@@ -42,6 +42,8 @@
     "projects.uiux": "🎨 UI/UX Design",
     "projects.multimedia": "🎬 Creative Multimedia",
     "projects.business": "💼 Business &amp; Innovation",
+    "projects.open": "View Projects",
+    "projects.back": "Back to Projects",
     "projects.btnWeb": "View Website",
     "projects.btnApp": "View App",
     "projects.unavailable": "Not available yet",
