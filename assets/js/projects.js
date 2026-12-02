@@ -69,6 +69,16 @@ const PROJECTS = {
         mac: "assets/apps/CleanSmart-1.1.0.dmg",
       },
     },
+    {
+      title: "Social Saver",
+      description: {
+        id: "Website untuk menyimpan video dan foto dari postingan publik Instagram, TikTok, dan Pinterest.",
+        en: "A website for saving videos and photos from public Instagram, TikTok and Pinterest posts.",
+      },
+      image: "",
+      web: "",
+      app: "",
+    },
   ],
   game: [
     {
