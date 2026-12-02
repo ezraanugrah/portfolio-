@@ -51,7 +51,7 @@ const PROJECTS = {
         id: "Aplikasi diagnostik kesehatan laptop.",
         en: "A laptop health diagnostic app.",
       },
-      image: "",
+      image: "assets/img/projects/laptop-health-check.webp",
       web: "",
       app: "",
     },
