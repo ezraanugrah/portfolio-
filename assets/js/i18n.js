@@ -23,6 +23,7 @@
       "I am an undergraduate Information Systems student at Universitas Amikom Yogyakarta with an interest in creative multimedia, visual design, and digital technology.",
     "hero.p2":
       "I have experience in graphic design, video editing, content creation, and interactive media development. I am also actively exploring UI/UX design, app development, and the use of AI to support creative processes and digital product development.",
+    "hero.portfolio": "Download Portfolio",
     "hero.cv": "Download CV",
     "hero.cvSoon": "Coming soon",
     "hero.p3":

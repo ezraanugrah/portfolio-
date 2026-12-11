@@ -1,0 +1,1057 @@
+/* Print stylesheet of the portfolio PDF (A4 portrait, one .page per sheet).
+   It carries the website's Theme 1 over to paper: the same dark surfaces,
+   the cyan accent, Poppins, rounded panels and circled icons.
+
+   Only flat colours are used (no shadows, blurs or see-through layers), so
+   every PDF viewer draws the pages the same way and the file stays small. */
+
+:root {
+  --bg: #1b1f24; /* site: --dark-primary */
+  --panel: #22282f; /* site: cards and the about section */
+  --panel-high: #2b333c;
+  --line: #303841;
+  --text: #c4c4c4; /* site: paragraph colour */
+  --soft: #e1e5ea;
+  --muted: #8f98a3;
+  --white: #ffffff;
+  --accent: #12bdff; /* site: --primary */
+  --accent-wash: #1a2c36; /* the accent at 8% on --bg */
+  --accent-line: #185671; /* the accent at 35% on --bg */
+  --gold: #f2c94c; /* site: winner badge */
+
+  --page-x: 18mm;
+  --page-top: 17mm;
+  --page-bottom: 20mm;
+}
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  background: var(--bg);
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--white);
+  font-weight: 700;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ---------- Page ---------- */
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  padding: var(--page-top) var(--page-x) var(--page-bottom);
+  background: var(--bg);
+  overflow: hidden;
+  break-after: page;
+  break-inside: avoid;
+}
+
+.page:last-child {
+  break-after: auto;
+}
+
+/* Its own layer: decoration goes behind the content (z-index: -1), and
+   everything else is drawn in reading order, which is the order text is
+   copied in. Keep "position" off content boxes for that reason. */
+.page__body {
+  position: relative;
+  z-index: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.page__footer {
+  position: absolute;
+  left: var(--page-x);
+  right: var(--page-x);
+  bottom: 9.5mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8pt;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.page__footer span:last-child {
+  color: var(--soft);
+  font-weight: 500;
+}
+
+/* ---------- Shared pieces ---------- */
+.ic {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
+.block + .block {
+  margin-top: 11mm;
+}
+
+.block--fill {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section heading: number and label, title, a rule with an accent start */
+.sec {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8mm;
+}
+
+.sec__rule {
+  height: 0.3mm;
+  margin: 4.2mm 0 6.5mm;
+  background: var(--line);
+}
+
+.sec__rule::before {
+  content: "";
+  display: block;
+  width: 16mm;
+  height: 0.6mm;
+  margin-top: -0.15mm;
+  border-radius: 1mm;
+  background: var(--accent);
+}
+
+.sec__label {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  font-size: 8pt;
+  font-weight: 600;
+  line-height: 1.4;
+  /* Not wider than 0.12em anywhere: beyond that, PDF readers copy a label
+     as single letters ("P O R T O F O L I O"). */
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sec__label span {
+  color: var(--accent);
+}
+
+.sec__title {
+  margin-top: 1mm;
+  font-size: 22pt;
+  line-height: 1.2;
+}
+
+.sec__title span {
+  color: var(--accent);
+}
+
+.sec__aside {
+  flex: none;
+  text-align: right;
+}
+
+.sec__category {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2.6mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--white);
+}
+
+/* Kept lower than the title block next to it (with the link line below),
+   so the heading starts at the same height on every page. */
+.sec__category i {
+  width: 8mm;
+  height: 8mm;
+  border-radius: 50%;
+  border: 0.3mm solid var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 9pt;
+}
+
+.sec__more {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.6mm;
+  margin-top: 1.4mm;
+  font-size: 8.5pt;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.sec__more .ic {
+  font-size: 7.5pt;
+}
+
+.kicker {
+  font-size: 8pt;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker--spaced {
+  margin-top: 6mm;
+}
+
+.lead {
+  font-size: 10.5pt;
+  line-height: 1.7;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4mm;
+  padding: 0.7mm 2.8mm;
+  border-radius: 999px;
+  border: 0.3mm solid transparent;
+  font-size: 8pt;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge--winner {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+}
+
+.badge--scholarship {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.badge--participant {
+  border-color: #6b7280;
+  color: var(--text);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6mm;
+  padding: 1.1mm 3.3mm;
+  border-radius: 999px;
+  border: 0.3mm solid var(--accent);
+  font-size: 8.5pt;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.pill .ic {
+  color: var(--accent);
+}
+
+.pill--plain {
+  border-color: #46505b;
+}
+
+.pill--small {
+  padding: 0.5mm 2.6mm;
+  font-size: 7.5pt;
+  font-weight: 500;
+  color: var(--soft);
+}
+
+.pill--locked {
+  border-color: #46505b;
+  color: var(--muted);
+}
+
+.pill--locked .ic {
+  color: var(--muted);
+}
+
+.card {
+  background: var(--panel);
+  border-radius: 4mm;
+  padding: 5.5mm 6mm;
+}
+
+.card__title {
+  font-size: 13pt;
+  line-height: 1.3;
+}
+
+.card__meta {
+  font-size: 9.5pt;
+  line-height: 1.5;
+}
+
+.logo {
+  display: block;
+  flex: none;
+  width: 11mm;
+  height: 11mm;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* The favicon is a circle on a square; show the circle only. */
+.logo img {
+  display: block;
+  width: 180%;
+  height: 180%;
+  margin: -40% 0 0 -40%;
+}
+
+/* ---------- 1. Cover ---------- */
+.cover {
+  padding: 20mm 20mm 17mm;
+}
+
+.cover__ring {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.cover__ring--a {
+  width: 176mm;
+  height: 176mm;
+  right: -86mm;
+  top: -84mm;
+  border: 17mm solid var(--accent-wash);
+}
+
+.cover__ring--b {
+  width: 104mm;
+  height: 104mm;
+  right: -50mm;
+  top: -48mm;
+  border: 0.35mm solid var(--accent-line);
+}
+
+.cover__brand {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+
+.cover__brand-text {
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.cover__main {
+  margin-top: 60mm;
+}
+
+.cover__hello {
+  font-size: 14pt;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.cover__name {
+  margin-top: 2mm;
+  font-size: 22pt;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.cover__name span {
+  display: block;
+  max-width: 150mm;
+  font-size: 52pt;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.cover__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.6mm;
+  margin-top: 8mm;
+  padding: 2mm 5.4mm;
+  border: 0.3mm solid #4a545f;
+  border-radius: 999px;
+  font-size: 11pt;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--white);
+}
+
+.cover__role .ic {
+  color: var(--accent);
+}
+
+.cover__intro {
+  margin-top: 8mm;
+  max-width: 142mm;
+  font-size: 11.5pt;
+  line-height: 1.75;
+}
+
+.cover__bottom {
+  margin-top: auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4mm;
+}
+
+.stat {
+  background: var(--panel);
+  border-radius: 4mm;
+  padding: 5mm 5mm 4.6mm;
+}
+
+.stat b {
+  display: block;
+  font-size: 25pt;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.stat span {
+  display: block;
+  margin-top: 1mm;
+  font-size: 9pt;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.cover__contacts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3.4mm 8mm;
+  margin-top: 7mm;
+  padding-top: 6.5mm;
+  border-top: 0.3mm solid var(--line);
+}
+
+.cover__contact {
+  display: flex;
+  align-items: center;
+  gap: 3.4mm;
+  font-size: 10pt;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--soft);
+}
+
+.cover__contact i {
+  width: 8.5mm;
+  height: 8.5mm;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-wash);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10pt;
+}
+
+/* ---------- 2. About + skills ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 56mm;
+  gap: 9mm;
+  align-items: start;
+}
+
+.about__text p {
+  line-height: 1.7;
+}
+
+.about__text p + p {
+  margin-top: 3.2mm;
+}
+
+.profile {
+  background: var(--panel);
+  border-radius: 4mm;
+  padding: 5.5mm 6mm 6mm;
+}
+
+.profile dt {
+  margin-top: 3.1mm;
+  font-size: 7.3pt;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.profile dd {
+  margin-top: 0.3mm;
+  font-size: 9.5pt;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--white);
+}
+
+.skills__group + .skills__group {
+  margin-top: 5mm;
+}
+
+.skills__tiles {
+  display: grid;
+  gap: 4mm;
+  margin-top: 2.6mm;
+}
+
+.skills__tiles--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.skills__tiles--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.skill {
+  background: var(--panel);
+  border-radius: 3.5mm;
+  padding: 4.4mm 4.4mm 4.6mm;
+}
+
+.skill i {
+  width: 9.5mm;
+  height: 9.5mm;
+  border-radius: 50%;
+  border: 0.3mm solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 10.5pt;
+}
+
+.skill span {
+  display: block;
+  margin-top: 2.8mm;
+  font-size: 10pt;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--white);
+}
+
+.platforms {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+  margin-top: 5.5mm;
+}
+
+.platforms__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.2mm;
+}
+
+/* ---------- 3. Education + experience ---------- */
+.education {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 5mm;
+}
+
+.degree {
+  display: flex;
+  align-items: center;
+  gap: 5.5mm;
+}
+
+.degree__icon {
+  width: 15mm;
+  height: 15mm;
+  flex: none;
+  border-radius: 50%;
+  border: 0.3mm solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 16pt;
+}
+
+.degree .card__title {
+  margin-top: 1.6mm;
+  font-size: 14pt;
+}
+
+.degree__school {
+  font-size: 10.5pt;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.card--side .card__title {
+  margin-top: 1.8mm;
+}
+
+.rows {
+  margin-top: 1.2mm;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 24mm 1fr;
+  gap: 4mm;
+  align-items: start;
+  padding: 3.1mm 0;
+  border-bottom: 0.3mm solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.row__badge {
+  padding-top: 0.5mm;
+}
+
+.row__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+.row__title {
+  font-size: 10.5pt;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.row__date {
+  flex: none;
+  font-size: 9pt;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.row__meta {
+  margin-top: 0.3mm;
+  font-size: 9pt;
+  line-height: 1.5;
+}
+
+.row__note {
+  font-size: 9pt;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ---------- 4-5. Projects ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7mm;
+}
+
+/* All cards one height, whatever the length of their captions. */
+.grid--even {
+  grid-auto-rows: 1fr;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-radius: 4mm;
+  overflow: hidden;
+}
+
+.project__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+}
+
+.project__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4.6mm 5.5mm 5.2mm;
+}
+
+.project__award {
+  margin-bottom: 1.8mm;
+  line-height: 1;
+}
+
+.project__title {
+  font-size: 14pt;
+  line-height: 1.25;
+}
+
+.project__tagline {
+  margin-top: 0.9mm;
+  font-size: 9.6pt;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.project__desc {
+  margin-top: 1.8mm;
+  font-size: 9.6pt;
+  line-height: 1.5;
+}
+
+.project__features {
+  margin-top: 2.2mm;
+  font-size: 8.6pt;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.project__features span {
+  white-space: nowrap;
+}
+
+.project__links {
+  margin-top: auto;
+  padding-top: 4.2mm;
+}
+
+.project__links-label {
+  display: flex;
+  align-items: center;
+  gap: 1.8mm;
+  font-size: 7.4pt;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project__links-label .ic {
+  color: var(--accent);
+}
+
+.project__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8mm;
+  margin-top: 1.9mm;
+}
+
+/* Slightly smaller here, so three platforms fit on one line. */
+.project__pills .pill {
+  gap: 1.4mm;
+  padding: 1mm 2.8mm;
+  font-size: 8pt;
+}
+
+.project--locked {
+  background: transparent;
+  border: 0.3mm dashed #46505b;
+}
+
+.project--locked .project__body {
+  justify-content: center;
+  padding: 7mm 7mm;
+}
+
+.project--locked .project__title {
+  margin-top: 1mm;
+  font-size: 16pt;
+}
+
+.locked {
+  margin-top: 5mm;
+}
+
+.locked li {
+  display: flex;
+  align-items: center;
+  gap: 3.6mm;
+  padding: 3.2mm 0;
+  border-bottom: 0.3mm solid var(--line);
+  font-size: 10.5pt;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+.locked li:last-child {
+  border-bottom: none;
+}
+
+.locked li i {
+  width: 10mm;
+  height: 10mm;
+  flex: none;
+  border-radius: 50%;
+  border: 0.3mm solid #46505b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 10.5pt;
+}
+
+.locked__lock {
+  margin-left: auto;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+/* ---------- 6-7. Achievements ---------- */
+.tile__caption {
+  padding-top: 3.2mm;
+}
+
+.tile__title {
+  margin-top: 1.8mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tile__meta {
+  margin-top: 0.8mm;
+  font-size: 9pt;
+  line-height: 1.5;
+}
+
+.tile__date {
+  font-size: 9pt;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.tile__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8mm;
+  margin-top: 1.6mm;
+  font-size: 9pt;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+.tile__link .ic {
+  font-size: 8pt;
+}
+
+.tile--photo {
+  background: var(--panel);
+  border-radius: 4mm;
+  overflow: hidden;
+}
+
+.tile--photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.tile--photo .tile__caption {
+  padding: 5mm 6mm 6mm;
+}
+
+.tile--photo .tile__title {
+  font-size: 12pt;
+}
+
+.tile--photo .tile__meta,
+.tile--photo .tile__date {
+  font-size: 9.6pt;
+}
+
+.certs {
+  display: flex;
+  align-items: flex-start;
+  gap: 6mm;
+}
+
+.certs + .certs {
+  margin-top: 8mm;
+}
+
+/* Widths in proportion to each certificate's shape give one shared height. */
+.tile--cert {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+}
+
+.tile--cert img {
+  display: block;
+  width: 100%;
+  border-radius: 1.6mm;
+  background: var(--white);
+}
+
+.tile--cert .tile__title {
+  font-size: 10pt;
+  line-height: 1.3;
+}
+
+.tile--cert .tile__meta,
+.tile--cert .tile__date {
+  font-size: 8.5pt;
+}
+
+/* ---------- 8. Contact ---------- */
+/* The last page mirrors the cover: same mark, same rings. */
+.back {
+  padding-top: 20mm;
+}
+
+.contact {
+  margin-top: 68mm;
+}
+
+.lead--large {
+  max-width: 156mm;
+  font-size: 12pt;
+  line-height: 1.75;
+  color: var(--soft);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5mm;
+  margin-top: 11mm;
+}
+
+.contact__card {
+  display: flex;
+  align-items: center;
+  gap: 4.6mm;
+  background: var(--panel);
+  border-radius: 4mm;
+  padding: 7mm 6mm;
+}
+
+.contact__card i {
+  width: 12.5mm;
+  height: 12.5mm;
+  flex: none;
+  border-radius: 50%;
+  border: 0.3mm solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 13pt;
+}
+
+.contact__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact__text b {
+  font-size: 11.5pt;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--white);
+}
+
+/* An address is never broken over two lines. */
+.contact__text span {
+  font-size: 9.5pt;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.contact__go {
+  margin-left: auto;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+.closing {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-top: 4.5mm;
+  border-top: 0.3mm solid var(--line);
+  font-size: 8.5pt;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- On-screen preview of the print pages ---------- */
+@media screen {
+  html {
+    background: #101317;
+  }
+
+  body {
+    background: transparent;
+  }
+
+  .page {
+    margin: 8mm auto;
+  }
+}
