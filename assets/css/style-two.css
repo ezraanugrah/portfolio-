@@ -137,6 +137,26 @@ ul.social-icons {
   color: #fff;
 }
 
+/* A link shown as a button (Download Portfolio) */
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-buttons a.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 5px;
+  border: 1px solid var(--primary);
+  /* Same text size and height as the button beside it */
+  font-size: 13.3333px;
+  line-height: 15.5px;
+  text-decoration: none;
+}
+
 /* buttons */
 .btn {
   padding: 10px 20px;

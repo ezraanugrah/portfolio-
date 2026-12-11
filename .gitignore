@@ -15,3 +15,7 @@ tools/social-saver-android/build/
 
 # Original certificate files; the site uses the processed images in assets/img/achievements/
 serifikat/
+
+# Portfolio PDF tool: installed packages and its working files (the finished PDF is in the site's root)
+tools/portfolio-pdf/node_modules/
+tools/portfolio-pdf/.build/

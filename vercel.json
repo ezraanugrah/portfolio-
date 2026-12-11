@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/portfolio.pdf", "destination": "/public/Ezra-Alfa-Anugrahni-Portfolio.pdf" }
+  ],
+  "headers": [
+    {
+      "source": "/(portfolio|public/Ezra-Alfa-Anugrahni-Portfolio)\\.pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Ezra-Alfa-Anugrahni-Portfolio.pdf\"" }
+      ]
+    }
+  ]
+}
